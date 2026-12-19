@@ -5,13 +5,13 @@ export function LogoMark({ className = 'h-9 w-9', mono = false }) {
   const green = mono ? 'currentColor' : '#5C7865'
   const dark = mono ? 'currentColor' : '#3B4852'
   return (
-    <svg viewBox="0 0 1902 1960" className={className} aria-hidden="true">
+    <svg viewBox="-20 -20 1942 2000" className={className} aria-hidden="true" overflow="visible">
       <defs>
-        <mask id={`m${id}`}>
-          <rect width="1902" height="1960" fill="#fff" />
+        <mask id={`m${id}`} maskUnits="userSpaceOnUse" x="-20" y="-20" width="1942" height="2000">
+          <rect x="-20" y="-20" width="1942" height="2000" fill="#fff" />
           <circle cx="912" cy="1046" r="457" fill="#000" />
           <circle cx="1475" cy="423" r="470" fill="#000" />
-          <rect x="1752" y="0" width="200" height="1960" fill="#000" />
+          <rect x="1752" y="700" width="200" height="1300" fill="#000" />
           <line x1="1150" y1="1222" x2="1720" y2="1690" stroke="#000" strokeWidth="42" />
         </mask>
       </defs>
