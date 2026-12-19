@@ -1,0 +1,50 @@
+---
+title: 'Git Workflow for Small Teams: A Simple Guide'
+excerpt: 'Branches, pull requests, and commit messages — a lightweight Git workflow that keeps small teams fast and safe.'
+date: '2026-11-25'
+category: 'Tools'
+readingTime: 7
+snippet: "git checkout -b feat/login\ngit commit -m \"feat: add login\"\ngit push -u origin feat/login"
+tags: ['git', 'workflow', 'teamwork']
+---
+
+A good Git workflow prevents "it worked on my machine" chaos. Here's the lightweight process we use with small teams.
+
+## The branches
+
+- `main` — always deployable, production code
+- `feat/*` — new features
+- `fix/*` — bug fixes
+
+## Day-to-day flow
+
+```bash
+# 1. Start from an up-to-date main
+git checkout main
+git pull
+
+# 2. Create a branch
+git checkout -b feat/user-profile
+
+# 3. Commit small, meaningful changes
+git add .
+git commit -m "feat: add user profile page"
+
+# 4. Push and open a pull request
+git push -u origin feat/user-profile
+```
+
+## Commit messages that make sense
+
+We follow [Conventional Commits](https://www.conventionalcommits.org/):
+
+| Prefix | Use for |
+| --- | --- |
+| `feat:` | a new feature |
+| `fix:` | a bug fix |
+| `docs:` | documentation only |
+| `refactor:` | code change that isn't a fix or feature |
+
+<Callout type="tip">
+  Keep pull requests small. A PR that takes 10 minutes to review gets reviewed today — one that takes 2 hours gets reviewed next week.
+</Callout>

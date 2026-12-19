@@ -1,16 +1,55 @@
-# React + Vite
+# Denah Coding
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Company website + blog for **Denah Coding** — web & mobile app development, UI/UX design, and maintenance.
 
-Currently, two official plugins are available:
+## Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Vite + React 19, React Router, Zustand
+- Tailwind CSS v4 (+ typography plugin)
+- MDX for blog articles (with syntax highlighting)
 
-## React Compiler
+## Scripts
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+npm run dev      # start dev server
+npm run build    # production build
+npm run lint     # oxlint
+```
 
-## Expanding the Oxlint configuration
+## Structure
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+```
+src/
+  components/   shared UI (Navbar, Footer, Logo, Cards, Button, ...)
+  layouts/      MainLayout (navbar + footer)
+  pages/        Home, Services, ServiceDetail, Work, ProjectDetail, About, Blog, BlogPost, Contact
+  data/         site.js, services.js, projects.js  ← edit company content here
+  content/blog/ *.mdx articles                      ← write tutorials here
+  lib/posts.js  loads MDX articles
+  store/        Zustand stores
+```
+
+## Writing an article
+
+Create `src/content/blog/my-article.mdx`:
+
+```mdx
+---
+title: 'My Article'
+excerpt: 'Short summary.'
+date: '2026-12-20'
+category: 'JavaScript'
+readingTime: 5
+snippet: "console.log('hi')"
+tags: ['js']
+---
+
+Content in **Markdown**, with code blocks and <Callout type="tip">callouts</Callout>.
+```
+
+It appears automatically at `/blog/my-article`. Add `draft: true` to hide it.
+
+## Brand colors
+
+- Sage green `#5C7865` (`sage-500`)
+- Slate `#3B4852` (`slate-brand-700`)
