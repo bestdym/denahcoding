@@ -21,15 +21,22 @@ export default function Navbar() {
   useEffect(() => closeMenu(), [pathname, closeMenu])
 
   const linkCls = ({ isActive }) =>
-    `relative text-sm font-medium transition-colors hover:text-sage-600 ${isActive ? 'text-sage-600' : 'text-slate-brand-700'}`
+    `relative py-1 text-sm font-medium transition-colors hover:text-sage-600 after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:rounded-full after:bg-sage-500 after:transition-transform ${
+      isActive ? 'text-sage-600 after:scale-x-100' : 'text-slate-brand-700 after:scale-x-0'
+    }`
 
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        scrolled || menuOpen ? 'border-b border-slate-brand-900/5 bg-white/85 backdrop-blur-xl' : 'bg-transparent'
-      }`}
-    >
-      <nav className="container-page flex h-18 items-center justify-between">
+    <header className="fixed inset-x-0 top-0 z-50 px-4 pt-4 sm:px-6">
+      <div
+        className={`mx-auto max-w-6xl border border-white/80 backdrop-blur-xl transition-all duration-300 ${
+          menuOpen ? 'rounded-3xl' : 'rounded-full'
+        } ${
+          scrolled || menuOpen
+            ? 'bg-white/85 shadow-xl shadow-slate-brand-900/10'
+            : 'bg-white/60 shadow-lg shadow-slate-brand-900/5'
+        }`}
+      >
+      <nav className="flex h-16 items-center justify-between pr-2.5 pl-6 sm:pl-7">
         <Link to="/" aria-label="Denah Coding home">
           <Logo />
         </Link>
@@ -43,14 +50,14 @@ export default function Navbar() {
         </div>
 
         <div className="hidden md:block">
-          <Button to="/contact" variant="dark" arrow className="py-2.5!">
+          <Button to="/contact" variant="dark" arrow className="py-3!">
             Let’s talk
           </Button>
         </div>
 
         <button
           onClick={toggleMenu}
-          className="rounded-lg p-2 text-slate-brand-900 md:hidden"
+          className="mr-1.5 rounded-full p-2 text-slate-brand-900 md:hidden"
           aria-label="Toggle menu"
           aria-expanded={menuOpen}
         >
@@ -59,7 +66,7 @@ export default function Navbar() {
       </nav>
 
       {menuOpen && (
-        <div className="container-page flex flex-col gap-1 pb-6 md:hidden">
+        <div className="flex flex-col gap-1 px-4 pb-5 md:hidden">
           {navLinks.map((l) => (
             <NavLink
               key={l.to}
@@ -76,6 +83,7 @@ export default function Navbar() {
           </Button>
         </div>
       )}
+      </div>
     </header>
   )
 }
