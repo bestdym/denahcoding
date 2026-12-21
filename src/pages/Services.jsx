@@ -10,6 +10,7 @@ export default function Services() {
   return (
     <>
       <PageHeader
+        align="center"
         eyebrow="Layanan"
         title="Semua yang Anda butuhkan untuk meluncurkan produk digital."
         text="Satu tim untuk strategi, desain, pengembangan, dan maintenance agar tidak ada detail yang terlewat."

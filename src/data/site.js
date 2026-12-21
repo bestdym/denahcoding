@@ -114,6 +114,62 @@ export const testimonials = [
   },
 ]
 
+export const pricing = [
+  {
+    name: 'Starter',
+    badge: 'Hemat',
+    description: 'Cocok untuk UMKM, portofolio, atau landing page promosi satu halaman.',
+    originalPrice: 'Rp 1.500.000',
+    price: 'Rp 700.000',
+    note: 'Estimasi 5 sampai 7 hari kerja',
+    featured: false,
+    features: [
+      '1 halaman landing page responsif',
+      'Desain modern & mobile friendly',
+      'Integrasi tombol WhatsApp & sosial media',
+      'Optimasi kecepatan & SEO dasar',
+      'Gratis revisi minor 2×',
+    ],
+    cta: 'Pilih Starter',
+  },
+  {
+    name: 'Bisnis',
+    badge: 'Paling Populer',
+    description: 'Pilihan terbaik untuk company profile profesional dan bisnis berkembang.',
+    originalPrice: 'Rp 3.500.000',
+    price: 'Rp 1.900.000',
+    note: 'Estimasi 2 sampai 3 minggu',
+    featured: true,
+    features: [
+      'Hingga 5 halaman kustom',
+      'Desain UI/UX eksklusif & konsisten',
+      'Form kontak & integrasi WhatsApp',
+      'Optimasi kecepatan & SEO on-page',
+      'Gratis setup domain & hosting*',
+      'Garansi maintenance 1 bulan',
+    ],
+    cta: 'Pilih Bisnis',
+  },
+  {
+    name: 'Custom',
+    badge: 'Fleksibel',
+    description: 'Untuk toko online, sistem internal, dashboard, atau aplikasi mobile.',
+    originalPrice: null,
+    price: 'Hubungi Kami',
+    note: 'Estimasi menyesuaikan scope',
+    featured: false,
+    features: [
+      'Web app / e-commerce / aplikasi mobile',
+      'Arsitektur & database kustom',
+      'Panel admin & integrasi API',
+      'Riset UI/UX & prototype interaktif',
+      'Pengujian lintas perangkat menyeluruh',
+      'Opsi maintenance jangka panjang',
+    ],
+    cta: 'Konsultasi Gratis',
+  },
+]
+
 export const faqs = [
   {
     q: 'Berapa lama waktu pengerjaan satu proyek?',

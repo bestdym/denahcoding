@@ -9,7 +9,7 @@ import SectionHeading from '../components/SectionHeading.jsx'
 import { posts } from '../lib/posts.js'
 import { projects } from '../data/projects.js'
 import { services } from '../data/services.js'
-import { faqs, process, reasons, stats, techStack, testimonials } from '../data/site.js'
+import { faqs, pricing, process, reasons, site, stats, techStack, testimonials } from '../data/site.js'
 
 function Hero() {
   return (
@@ -18,6 +18,30 @@ function Hero() {
       <div className="container-page relative grid items-center gap-16 lg:grid-cols-2">
         <div>
           <Reveal>
+            <a
+              href="#paket"
+              className="group inline-flex flex-col gap-1 rounded-3xl border border-sage-200 bg-white/95 px-6 py-4 shadow-md shadow-sage-500/10 transition hover:-translate-y-0.5 hover:border-sage-400 hover:shadow-lg hover:shadow-sage-500/15"
+            >
+              <span className="inline-flex items-center gap-2 text-sm font-semibold text-slate-brand-600 sm:text-base">
+                <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-sage-500" />
+                Jasa pembuatan website mulai dari
+              </span>
+              <span className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                <span className="text-3xl font-extrabold tracking-tight text-sage-600 sm:text-4xl">
+                  Rp 700.000
+                </span>
+                <span className="text-lg font-semibold text-slate-brand-400 line-through sm:text-xl">
+                  Rp 1.500.000
+                </span>
+                <span className="inline-flex items-center gap-1 rounded-full bg-sage-50 px-2.5 py-1 text-xs font-bold text-sage-700">
+                  Hemat 53%
+                </span>
+                <Icon
+                  name="arrow"
+                  className="h-5 w-5 self-center text-sage-500 transition-transform group-hover:translate-x-1"
+                />
+              </span>
+            </a>
           </Reveal>
           <Reveal delay={80}>
             <h1 className="mt-6 text-4xl leading-[1.05] font-extrabold sm:text-5xl lg:text-[4rem]">
@@ -145,6 +169,108 @@ function Services() {
         {services.map((s, i) => (
           <ServiceCard key={s.slug} service={s} index={i} />
         ))}
+      </div>
+    </section>
+  )
+}
+
+function Pricing() {
+  return (
+    <section id="paket" className="scroll-mt-24 bg-sage-50/60 py-24">
+      <div className="container-page">
+        <SectionHeading
+          align="center"
+          eyebrow="Paket & Harga"
+          title="Pilih paket sesuai kebutuhan bisnis Anda"
+          text="Harga transparan tanpa biaya tersembunyi. Bisa disesuaikan kembali saat sesi konsultasi gratis."
+        />
+
+        <div className="mt-14 grid gap-6 lg:grid-cols-3 lg:items-stretch">
+          {pricing.map((pkg, i) => {
+            const waText = encodeURIComponent(`Halo Denah Coding, saya tertarik dengan Paket ${pkg.name}.`)
+            return (
+              <Reveal
+                key={pkg.name}
+                delay={i * 90}
+                className={`relative flex flex-col rounded-3xl border p-8 transition-all duration-300 hover:-translate-y-1 ${
+                  pkg.featured
+                    ? 'border-sage-500 bg-slate-brand-900 text-white shadow-2xl shadow-slate-brand-900/20'
+                    : 'border-slate-brand-900/8 bg-white text-slate-brand-900 hover:border-sage-300 hover:shadow-xl hover:shadow-sage-500/10'
+                }`}
+              >
+                <div className="flex items-center justify-between gap-3">
+                  <h3 className={`text-xl font-bold ${pkg.featured ? 'text-white' : 'text-slate-brand-900'}`}>
+                    {pkg.name}
+                  </h3>
+                  <span
+                    className={`rounded-full px-3 py-1 text-xs font-semibold ${
+                      pkg.featured ? 'bg-sage-500 text-white' : 'bg-sage-50 text-sage-600'
+                    }`}
+                  >
+                    {pkg.badge}
+                  </span>
+                </div>
+
+                <p className={`mt-3 text-sm leading-relaxed ${pkg.featured ? 'text-white/70' : 'text-slate-brand-500'}`}>
+                  {pkg.description}
+                </p>
+
+                <div className={`mt-6 border-b pb-6 ${pkg.featured ? 'border-white/10' : 'border-slate-brand-900/8'}`}>
+                  {pkg.originalPrice ? (
+                    <p
+                      className={`text-sm font-medium line-through ${
+                        pkg.featured ? 'text-white/45' : 'text-slate-brand-400'
+                      }`}
+                    >
+                      {pkg.originalPrice}
+                    </p>
+                  ) : (
+                    <p className={`text-sm font-medium ${pkg.featured ? 'text-white/60' : 'text-slate-brand-500'}`}>
+                      Estimasi fleksibel
+                    </p>
+                  )}
+                  <p className={`mt-1 text-3xl font-extrabold sm:text-4xl ${pkg.featured ? 'text-white' : 'text-slate-brand-900'}`}>
+                    {pkg.price}
+                  </p>
+                  <p className={`mt-2 text-xs ${pkg.featured ? 'text-sage-300' : 'text-sage-600'}`}>{pkg.note}</p>
+                </div>
+
+                <ul className="mt-6 flex-1 space-y-3">
+                  {pkg.features.map((feat) => (
+                    <li
+                      key={feat}
+                      className={`flex items-start gap-3 text-sm ${
+                        pkg.featured ? 'text-white/85' : 'text-slate-brand-700'
+                      }`}
+                    >
+                      <span
+                        className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full ${
+                          pkg.featured ? 'bg-sage-500 text-white' : 'bg-sage-100 text-sage-600'
+                        }`}
+                      >
+                        <Icon name="check" className="h-3.5 w-3.5" />
+                      </span>
+                      {feat}
+                    </li>
+                  ))}
+                </ul>
+
+                <Button
+                  href={`${site.whatsapp}?text=${waText}`}
+                  variant={pkg.featured ? 'primary' : 'dark'}
+                  arrow
+                  className="mt-8 w-full"
+                >
+                  {pkg.cta}
+                </Button>
+              </Reveal>
+            )
+          })}
+        </div>
+
+        <p className="mt-8 text-center text-xs text-slate-brand-500">
+          *Biaya perpanjangan domain &amp; hosting disesuaikan dengan provider pilihan Anda.
+        </p>
       </div>
     </section>
   )
@@ -492,6 +618,7 @@ export default function Home() {
       <Hero />
       <TechMarquee />
       <Services />
+      <Pricing />
       <WhyUs />
       <Process />
       <Work />
