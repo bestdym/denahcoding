@@ -1,6 +1,6 @@
 // Blog posts live in src/content/blog/*.mdx
 // Each file exports `frontmatter` (via remark-mdx-frontmatter) and a default MDX component.
-// To add an article: create a new .mdx file in src/content/blog/ — it appears automatically.
+// To add an article: create a new .mdx file in src/content/blog/ and it appears automatically.
 
 const modules = import.meta.glob('../content/blog/*.mdx', { eager: true })
 

@@ -12,7 +12,7 @@ export default function Services() {
       <PageHeader
         eyebrow="Services"
         title="Everything you need to launch and grow a digital product."
-        text="One team for strategy, design, development, and maintenance — so nothing gets lost between handoffs."
+        text="One team for strategy, design, development, and maintenance, so nothing gets lost between handoffs."
       />
       <section className="container-page py-24">
         <div className="grid gap-6 sm:grid-cols-2">
@@ -23,7 +23,7 @@ export default function Services() {
       </section>
       <section className="bg-slate-brand-900 py-24">
         <div className="container-page">
-          <SectionHeading light eyebrow="Our process" title="From blueprint to launch — and beyond" />
+          <SectionHeading light eyebrow="Our process" title="From blueprint to launch and beyond" />
           <div className="mt-14 grid gap-6 md:grid-cols-4">
             {process.map((p, i) => (
               <Reveal key={p.step} delay={i * 80} className="rounded-2xl border border-white/10 bg-white/5 p-6">

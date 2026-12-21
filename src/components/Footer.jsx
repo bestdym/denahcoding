@@ -14,7 +14,7 @@ export default function Footer() {
         <div className="md:col-span-4">
           <Logo light />
           <p className="mt-5 max-w-xs text-sm leading-relaxed">
-            A digital product studio crafting websites, mobile apps, and UI/UX — and sharing what we learn along
+            A digital product studio crafting websites, mobile apps, and UI/UX, and sharing what we learn along
             the way.
           </p>
           <div className="mt-6 flex gap-3">

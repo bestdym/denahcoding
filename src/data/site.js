@@ -4,7 +4,7 @@ export const site = {
   email: 'hello@denahcoding.com',
   phone: '+62 812-0000-0000',
   whatsapp: 'https://wa.me/6281200000000',
-  address: 'Indonesia — working with clients worldwide',
+  address: 'Indonesia, working with clients worldwide',
   socials: [
     { label: 'Instagram', href: 'https://instagram.com/denahcoding' },
     { label: 'LinkedIn', href: 'https://linkedin.com/company/denahcoding' },
@@ -30,12 +30,12 @@ export const process = [
   {
     step: '01',
     title: 'Discover',
-    text: 'We dig into your goals, users, and constraints to map out exactly what needs to be built — and why.',
+    text: 'We dig into your goals, users, and constraints to map out exactly what needs to be built, and why.',
   },
   {
     step: '02',
     title: 'Blueprint',
-    text: 'Wireframes, user flows, and a technical plan. Your product’s “denah” — the floor plan before we build.',
+    text: 'Wireframes, user flows, and a technical plan. Your product’s “denah”, the floor plan before we build.',
   },
   {
     step: '03',
@@ -56,7 +56,7 @@ export const reasons = [
   },
   {
     title: 'Design + engineering in one team',
-    text: 'Designers and developers work side by side — what you approve is exactly what gets shipped.',
+    text: 'Designers and developers work side by side, so what you approve is exactly what gets shipped.',
   },
   {
     title: 'Transparent communication',
@@ -98,7 +98,7 @@ export const testimonials = [
   },
   {
     quote:
-      'We’ve been on their maintenance plan for over a year — zero downtime incidents and quick turnaround on every request.',
+      'We’ve been on their maintenance plan for over a year with zero downtime incidents and quick turnaround on every request.',
     name: 'Sarah Wijaya',
     role: 'Operations Lead, Batik Nusantara',
   },
@@ -107,7 +107,7 @@ export const testimonials = [
 export const faqs = [
   {
     q: 'How long does a typical project take?',
-    a: 'A company website usually takes 3–6 weeks. Web or mobile apps range from 2–4 months depending on scope. We’ll give you a detailed timeline after the discovery phase.',
+    a: 'A company website usually takes 3 to 6 weeks. Web or mobile apps range from 2 to 4 months depending on scope. We’ll give you a detailed timeline after the discovery phase.',
   },
   {
     q: 'How much does it cost?',
@@ -115,7 +115,7 @@ export const faqs = [
   },
   {
     q: 'Do you work with existing codebases?',
-    a: 'Yes. We regularly take over, audit, and improve existing products — from bug fixing to full redesigns and refactors.',
+    a: 'Yes. We regularly take over, audit, and improve existing products, from bug fixing to full redesigns and refactors.',
   },
   {
     q: 'What happens after launch?',

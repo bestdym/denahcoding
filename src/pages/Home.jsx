@@ -18,10 +18,6 @@ function Hero() {
       <div className="container-page relative grid items-center gap-16 lg:grid-cols-2">
         <div>
           <Reveal>
-            <span className="inline-flex items-center gap-2 rounded-full border border-sage-200 bg-white px-4 py-1.5 text-xs font-semibold text-sage-600">
-              <span className="h-2 w-2 animate-pulse rounded-full bg-sage-500" />
-              Available for new projects
-            </span>
           </Reveal>
           <Reveal delay={80}>
             <h1 className="mt-6 text-4xl leading-[1.05] font-extrabold sm:text-5xl lg:text-[4rem]">
@@ -165,7 +161,7 @@ function WhyUs() {
             light
             eyebrow="Why Denah Coding"
             title="Every great product starts with a great plan."
-            text="“Denah” means floor plan. Just like architects, we never start building without a clear blueprint — that’s how we deliver on time, on budget, and on point."
+            text="“Denah” means floor plan. Just like architects, we never start building without a clear blueprint. That’s how we deliver on time, on budget, and on point."
           />
           <div className="mt-12 grid grid-cols-2 gap-6">
             {stats.map((s, i) => (
@@ -284,7 +280,7 @@ function LatestPosts() {
           <SectionHeading
             eyebrow="Learn with us"
             title="Free coding tutorials & insights"
-            text="We share what we learn building real products — tutorials, best practices, and behind-the-scenes."
+            text="We share what we learn building real products: tutorials, best practices, and behind-the-scenes."
           />
           <Button to="/blog" variant="outline" arrow className="shrink-0">
             Visit the blog

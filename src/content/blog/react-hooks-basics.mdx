@@ -11,7 +11,7 @@ tags: ['react', 'hooks', 'beginner']
 
 Hooks let you use state and other React features inside function components. In this tutorial we'll cover the two you'll reach for most often: **`useState`** and **`useEffect`**.
 
-## useState — remembering values
+## useState: remembering values
 
 `useState` gives a component its own memory. It returns the current value and a function to update it.
 
@@ -33,7 +33,7 @@ export default function Counter() {
   **Tip:** when the new state depends on the previous one, use the updater form: `setCount((c) => c + 1)`.
 </Callout>
 
-## useEffect — syncing with the outside world
+## useEffect: syncing with the outside world
 
 `useEffect` runs code *after* render. Use it to sync with things outside React: the document title, timers, subscriptions, or fetching data.
 

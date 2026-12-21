@@ -3,7 +3,7 @@ export const services = [
     slug: 'web-development',
     icon: 'web',
     title: 'Web Development',
-    short: 'Fast, scalable websites and web apps — from company profiles to complex dashboards.',
+    short: 'Fast, scalable websites and web apps, from company profiles to complex dashboards.',
     description:
       'We build modern websites and web applications that load fast, rank well, and scale with your business. Whether you need a company profile, an e-commerce store, or a custom internal system, we engineer it with clean architecture and maintainable code.',
     features: [
@@ -22,7 +22,7 @@ export const services = [
     title: 'Mobile App Development',
     short: 'Cross-platform iOS & Android apps that feel native and are a joy to use.',
     description:
-      'From MVP to production, we develop mobile apps for iOS and Android using cross-platform technology — one codebase, native performance, and faster time to market.',
+      'From MVP to production, we develop mobile apps for iOS and Android using cross-platform technology: one codebase, native performance, and faster time to market.',
     features: [
       'iOS & Android from a single codebase',
       'MVP development for startups',
@@ -39,7 +39,7 @@ export const services = [
     title: 'UI/UX Design',
     short: 'Research-driven interfaces that are beautiful, intuitive, and convert.',
     description:
-      'Good design is a blueprint for good products. We combine user research, information architecture, and visual craft to design interfaces people understand instantly — and love coming back to.',
+      'Good design is a blueprint for good products. We combine user research, information architecture, and visual craft to design interfaces people understand instantly and love coming back to.',
     features: [
       'User research & persona mapping',
       'User flows & information architecture',
@@ -54,7 +54,7 @@ export const services = [
     slug: 'maintenance',
     icon: 'maintenance',
     title: 'Maintenance & Support',
-    short: 'Keep your product secure, fast, and up to date — long after launch.',
+    short: 'Keep your product secure, fast, and up to date, long after launch.',
     description:
       'Software is never “done”. Our maintenance plans keep your web and mobile apps healthy with proactive monitoring, security patches, backups, and continuous improvements.',
     features: [

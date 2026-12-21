@@ -17,7 +17,7 @@ export default function Contact() {
     e.preventDefault()
     const body = `Name: ${form.name}\nEmail: ${form.email}\nCompany: ${form.company}\nService: ${form.service}\n\n${form.message}`
     window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(
-      `New project inquiry — ${form.name}`,
+      `New project inquiry from ${form.name}`,
     )}&body=${encodeURIComponent(body)}`
     setSent(true)
   }
@@ -38,7 +38,7 @@ export default function Contact() {
             { icon: 'mail', label: 'Email', value: site.email, href: `mailto:${site.email}` },
             { icon: 'phone', label: 'WhatsApp', value: site.phone, href: site.whatsapp },
             { icon: 'pin', label: 'Location', value: site.address },
-            { icon: 'clock', label: 'Working hours', value: 'Mon – Fri, 09:00 – 18:00 (WIB)' },
+            { icon: 'clock', label: 'Working hours', value: 'Mon to Fri, 09:00 to 18:00 (WIB)' },
           ].map((c) => (
             <div key={c.label} className="flex items-start gap-4">
               <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-sage-50 text-sage-600">
@@ -126,7 +126,7 @@ export default function Contact() {
             </Button>
             {sent && (
               <p className="text-sm text-sage-600">
-                Thanks! Your email client should open — if not, write to us at {site.email}.
+                Thanks! Your email client should open. If not, write to us at {site.email}.
               </p>
             )}
           </form>
