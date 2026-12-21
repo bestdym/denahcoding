@@ -6,10 +6,8 @@ import Reveal from '../components/Reveal.jsx'
 import { services } from '../data/services.js'
 import { site } from '../data/site.js'
 
-const budgets = ['< $2k', '$2k – $5k', '$5k – $15k', '$15k+']
-
 export default function Contact() {
-  const [form, setForm] = useState({ name: '', email: '', company: '', service: '', budget: '', message: '' })
+  const [form, setForm] = useState({ name: '', email: '', company: '', service: '', message: '' })
   const [sent, setSent] = useState(false)
 
   const update = (k) => (e) => setForm({ ...form, [k]: e.target.value })
@@ -17,7 +15,7 @@ export default function Contact() {
   // No backend yet: opens the visitor's email client with the form pre-filled.
   const submit = (e) => {
     e.preventDefault()
-    const body = `Name: ${form.name}\nEmail: ${form.email}\nCompany: ${form.company}\nService: ${form.service}\nBudget: ${form.budget}\n\n${form.message}`
+    const body = `Name: ${form.name}\nEmail: ${form.email}\nCompany: ${form.company}\nService: ${form.service}\n\n${form.message}`
     window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(
       `New project inquiry — ${form.name}`,
     )}&body=${encodeURIComponent(body)}`
@@ -108,25 +106,6 @@ export default function Contact() {
                     }`}
                   >
                     {s.title}
-                  </button>
-                ))}
-              </div>
-            </div>
-            <div>
-              <span className="mb-2 block text-sm font-semibold text-slate-brand-900">Budget</span>
-              <div className="flex flex-wrap gap-2">
-                {budgets.map((b) => (
-                  <button
-                    type="button"
-                    key={b}
-                    onClick={() => setForm({ ...form, budget: b })}
-                    className={`rounded-full px-4 py-2 text-sm font-medium transition ${
-                      form.budget === b
-                        ? 'bg-slate-brand-900 text-white'
-                        : 'border border-slate-brand-900/10 text-slate-brand-700 hover:border-sage-400'
-                    }`}
-                  >
-                    {b}
                   </button>
                 ))}
               </div>
