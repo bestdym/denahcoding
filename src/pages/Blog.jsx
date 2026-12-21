@@ -4,14 +4,14 @@ import PageHeader from '../components/PageHeader.jsx'
 import { categories, posts } from '../lib/posts.js'
 
 export default function Blog() {
-  const [category, setCategory] = useState('All')
+  const [category, setCategory] = useState('Semua')
   const [query, setQuery] = useState('')
 
   const list = useMemo(() => {
     const q = query.trim().toLowerCase()
     return posts.filter(
       (p) =>
-        (category === 'All' || p.category === category) &&
+        (category === 'Semua' || p.category === category) &&
         (!q || p.title.toLowerCase().includes(q) || p.excerpt?.toLowerCase().includes(q)),
     )
   }, [category, query])
@@ -19,9 +19,9 @@ export default function Blog() {
   return (
     <>
       <PageHeader
-        eyebrow="Blog & tutorials"
-        title="Learn to code, the practical way."
-        text="Tutorials, tips, and lessons from building real-world web and mobile products. Free, forever."
+        eyebrow="Blog & tutorial"
+        title="Belajar coding dengan cara yang praktis."
+        text="Tutorial, tips, dan pengalaman dari membangun produk web dan mobile nyata. Gratis selamanya."
       >
         <div className="mt-10 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div className="flex flex-wrap gap-2">
@@ -43,7 +43,7 @@ export default function Blog() {
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search articles…"
+            placeholder="Cari artikel…"
             className="w-full rounded-full border border-slate-brand-900/10 bg-white px-5 py-2.5 text-sm outline-none focus:border-sage-500 md:w-72"
           />
         </div>
@@ -57,7 +57,7 @@ export default function Blog() {
             ))}
           </div>
         ) : (
-          <p className="py-20 text-center text-slate-brand-500">No articles found.</p>
+          <p className="py-20 text-center text-slate-brand-500">Artikel tidak ditemukan.</p>
         )}
       </section>
     </>

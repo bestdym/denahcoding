@@ -7,20 +7,20 @@ import { stats } from '../data/site.js'
 
 const values = [
   {
-    title: 'Plan before you build',
-    text: 'Clear blueprints reduce risk, cost, and rework. Every line of code has a reason.',
+    title: 'Rencanakan sebelum membangun',
+    text: 'Denah yang jelas menekan risiko, biaya, dan revisi berulang. Setiap baris kode punya tujuan.',
   },
   {
-    title: 'Craft over shortcuts',
-    text: 'We care about details: accessible UI, clean code, and products that age well.',
+    title: 'Utamakan kualitas, bukan jalan pintas',
+    text: 'Kami peduli pada detail: UI yang mudah diakses, kode bersih, dan produk yang tahan lama.',
   },
   {
-    title: 'Share the knowledge',
-    text: 'We publish tutorials and lessons learned so more people can build great software.',
+    title: 'Berbagi ilmu',
+    text: 'Kami menerbitkan tutorial dan catatan pengalaman agar semakin banyak orang bisa membangun software yang baik.',
   },
   {
-    title: 'Partners, not vendors',
-    text: 'Your success is our success. We stay involved long after the launch day.',
+    title: 'Partner, bukan sekadar vendor',
+    text: 'Keberhasilan Anda adalah keberhasilan kami. Kami tetap mendampingi jauh setelah hari rilis.',
   },
 ]
 
@@ -28,9 +28,9 @@ export default function About() {
   return (
     <>
       <PageHeader
-        eyebrow="About us"
-        title="We’re the architects of your digital product."
-        text="Denah Coding was founded on a simple idea: software should be planned like a building, with a clear floor plan (denah) before a single brick is laid."
+        eyebrow="Tentang kami"
+        title="Kami adalah arsitek bagi produk digital Anda."
+        text="Denah Coding lahir dari ide sederhana: software sebaiknya direncanakan seperti bangunan, lengkap dengan denah yang jelas sebelum satu bata pun dipasang."
       />
 
       <section className="container-page grid items-center gap-16 py-24 lg:grid-cols-2">
@@ -39,19 +39,20 @@ export default function About() {
           <LogoMark className="relative h-full w-full" />
         </Reveal>
         <div>
-          <SectionHeading eyebrow="Our story" title="Blueprint. Build. Share." />
+          <SectionHeading eyebrow="Cerita kami" title="Rancang. Bangun. Bagikan." />
           <Reveal className="mt-6 space-y-4 text-lg leading-relaxed text-slate-brand-500">
             <p>
-              We started as a small group of developers and designers who were tired of seeing projects fail
-              because of poor planning: unclear scope, mismatched designs, and code nobody could maintain.
+              Kami berawal dari sekelompok developer dan desainer yang sering melihat proyek gagal karena perencanaan
+              yang kurang matang: scope tidak jelas, desain tidak sinkron, dan kode sulit dirawat.
             </p>
             <p>
-              Today we help startups, SMEs, and enterprises plan, design, build, and maintain websites and mobile
-              apps. Our logo says it all: the open shape is the plan, the solid circle is the product we deliver.
+              Kini kami membantu startup, UMKM, dan perusahaan merencanakan, mendesain, membangun, serta merawat
+              website dan aplikasi mobile. Logo kami merepresentasikan hal itu: bentuk terbuka adalah denahnya, dan
+              lingkaran penuh adalah produk jadi yang kami serahkan.
             </p>
             <p>
-              Beyond client work, we run a learning blog where we share coding tutorials and real-world lessons,
-              because good knowledge, like good code, should be open.
+              Di luar proyek klien, kami juga menulis blog belajar berisi tutorial coding dan pengalaman nyata di
+              lapangan karena ilmu yang baik layak dibagikan.
             </p>
           </Reveal>
         </div>
@@ -69,7 +70,7 @@ export default function About() {
       </section>
 
       <section className="container-page py-24">
-        <SectionHeading align="center" eyebrow="Our values" title="What drives us" />
+        <SectionHeading align="center" eyebrow="Nilai kami" title="Yang menggerakkan kami" />
         <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {values.map((v, i) => (
             <Reveal key={v.title} delay={i * 80} className="rounded-3xl border border-slate-brand-900/8 p-8">

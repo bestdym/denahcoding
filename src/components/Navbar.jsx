@@ -37,7 +37,7 @@ export default function Navbar() {
         }`}
       >
       <nav className="flex h-16 items-center justify-between pr-2.5 pl-6 sm:pl-7">
-        <Link to="/" aria-label="Denah Coding home">
+        <Link to="/" aria-label="Beranda Denah Coding">
           <Logo />
         </Link>
 
@@ -51,14 +51,14 @@ export default function Navbar() {
 
         <div className="hidden md:block">
           <Button to="/contact" variant="dark" arrow className="py-3!">
-            Let’s talk
+            Diskusi yuk
           </Button>
         </div>
 
         <button
           onClick={toggleMenu}
           className="mr-1.5 rounded-full p-2 text-slate-brand-900 md:hidden"
-          aria-label="Toggle menu"
+          aria-label="Buka menu"
           aria-expanded={menuOpen}
         >
           <Icon name={menuOpen ? 'close' : 'menu'} />
@@ -79,7 +79,7 @@ export default function Navbar() {
             </NavLink>
           ))}
           <Button to="/contact" variant="primary" arrow className="mt-3">
-            Let’s talk
+            Diskusi yuk
           </Button>
         </div>
       )}

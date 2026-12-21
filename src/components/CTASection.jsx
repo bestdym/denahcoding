@@ -2,8 +2,8 @@ import Button from './Button.jsx'
 import Reveal from './Reveal.jsx'
 
 export default function CTASection({
-  title = 'Have a project in mind? Let’s draw the blueprint together.',
-  text = 'Tell us about your idea. We’ll get back within one business day with next steps and a free consultation.',
+  title = 'Punya ide proyek? Mari rancang denahnya bersama.',
+  text = 'Ceritakan kebutuhan Anda. Kami akan membalas dalam 1 hari kerja dengan langkah selanjutnya dan konsultasi gratis.',
 }) {
   return (
     <section className="container-page py-20">
@@ -16,10 +16,10 @@ export default function CTASection({
           <p className="mt-4 text-lg text-white/80">{text}</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Button to="/contact" variant="light" arrow>
-              Start a project
+              Mulai proyek
             </Button>
             <Button to="/work" variant="ghostLight">
-              See our work
+              Lihat portofolio
             </Button>
           </div>
         </div>

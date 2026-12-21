@@ -7,7 +7,7 @@ const modules = import.meta.glob('../content/blog/*.mdx', { eager: true })
 const slugFromPath = (path) => path.split('/').pop().replace(/\.mdx$/, '')
 
 const formatDate = (date) =>
-  new Date(date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })
+  new Date(date).toLocaleDateString('id-ID', { year: 'numeric', month: 'long', day: 'numeric' })
 
 export const posts = Object.entries(modules)
   .map(([path, mod]) => ({
@@ -19,6 +19,6 @@ export const posts = Object.entries(modules)
   .filter((p) => !p.draft)
   .sort((a, b) => new Date(b.date) - new Date(a.date))
 
-export const categories = ['All', ...new Set(posts.map((p) => p.category))]
+export const categories = ['Semua', ...new Set(posts.map((p) => p.category))]
 
 export const getPost = (slug) => posts.find((p) => p.slug === slug)

@@ -1,50 +1,51 @@
 ---
-title: 'Git Workflow for Small Teams: A Simple Guide'
-excerpt: 'Branches, pull requests, and commit messages: a lightweight Git workflow that keeps small teams fast and safe.'
+title: 'Alur Kerja Git untuk Tim Kecil: Panduan Singkat'
+excerpt: 'Branch, pull request, dan pesan commit: alur kerja Git ringan yang menjaga tim kecil tetap cepat dan aman.'
 date: '2026-11-25'
 category: 'Tools'
 readingTime: 7
+author: 'Tim Denah Coding'
 snippet: "git checkout -b feat/login\ngit commit -m \"feat: add login\"\ngit push -u origin feat/login"
-tags: ['git', 'workflow', 'teamwork']
+tags: ['git', 'workflow', 'tim']
 ---
 
-A good Git workflow prevents "it worked on my machine" chaos. Here's the lightweight process we use with small teams.
+Alur kerja Git yang rapi mencegah masalah klasik "di laptopku jalan kok". Berikut alur ringan yang kami pakai untuk tim kecil.
 
-## The branches
+## Struktur branch
 
-- `main`: always deployable, production code
-- `feat/*`: new features
-- `fix/*`: bug fixes
+- `main`: kode produksi yang selalu siap deploy
+- `feat/*`: fitur baru
+- `fix/*`: perbaikan bug
 
-## Day-to-day flow
+## Alur kerja harian
 
 ```bash
-# 1. Start from an up-to-date main
+# 1. Mulai dari main terbaru
 git checkout main
 git pull
 
-# 2. Create a branch
+# 2. Buat branch baru
 git checkout -b feat/user-profile
 
-# 3. Commit small, meaningful changes
+# 3. Commit perubahan kecil yang jelas
 git add .
 git commit -m "feat: add user profile page"
 
-# 4. Push and open a pull request
+# 4. Push dan buka pull request
 git push -u origin feat/user-profile
 ```
 
-## Commit messages that make sense
+## Pesan commit yang mudah dibaca
 
-We follow [Conventional Commits](https://www.conventionalcommits.org/):
+Kami mengikuti [Conventional Commits](https://www.conventionalcommits.org/):
 
-| Prefix | Use for |
+| Awalan | Kegunaan |
 | --- | --- |
-| `feat:` | a new feature |
-| `fix:` | a bug fix |
-| `docs:` | documentation only |
-| `refactor:` | code change that isn't a fix or feature |
+| `feat:` | fitur baru |
+| `fix:` | perbaikan bug |
+| `docs:` | perubahan dokumentasi |
+| `refactor:` | merapikan kode tanpa mengubah fitur |
 
 <Callout type="tip">
-  Keep pull requests small. A PR that takes 10 minutes to review gets reviewed today. One that takes 2 hours gets reviewed next week.
+  Usahakan pull request tetap kecil. PR yang cukup 10 menit untuk direview biasanya selesai hari ini, sedangkan yang butuh 2 jam sering tertunda minggu depan.
 </Callout>

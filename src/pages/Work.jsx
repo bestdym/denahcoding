@@ -4,18 +4,18 @@ import CTASection from '../components/CTASection.jsx'
 import PageHeader from '../components/PageHeader.jsx'
 import { projects } from '../data/projects.js'
 
-const filters = ['All', ...new Set(projects.map((p) => p.category))]
+const filters = ['Semua', ...new Set(projects.map((p) => p.category))]
 
 export default function Work() {
-  const [active, setActive] = useState('All')
-  const list = active === 'All' ? projects : projects.filter((p) => p.category === active)
+  const [active, setActive] = useState('Semua')
+  const list = active === 'Semua' ? projects : projects.filter((p) => p.category === active)
 
   return (
     <>
       <PageHeader
-        eyebrow="Our work"
-        title="Real products, real results."
-        text="A selection of websites, apps, and design systems we’ve planned, built, and maintained for our clients."
+        eyebrow="Portofolio"
+        title="Produk nyata, hasil nyata."
+        text="Kumpulan website, aplikasi, dan design system yang telah kami rancang, bangun, dan rawat untuk klien."
       >
         <div className="mt-10 flex flex-wrap gap-2">
           {filters.map((f) => (

@@ -13,9 +13,9 @@ export default function ProjectDetail() {
 
   const more = projects.filter((p) => p.slug !== slug).slice(0, 2)
   const meta = [
-    ['Client', project.client],
-    ['Category', project.category],
-    ['Year', project.year],
+    ['Klien', project.client],
+    ['Kategori', project.category],
+    ['Tahun', project.year],
   ]
 
   return (
@@ -23,7 +23,7 @@ export default function ProjectDetail() {
       <section className="pt-32">
         <div className="container-page">
           <Link to="/work" className="inline-flex items-center gap-2 text-sm font-semibold text-sage-600">
-            <Icon name="arrow" className="h-4 w-4 rotate-180" /> Back to work
+            <Icon name="arrow" className="h-4 w-4 rotate-180" /> Kembali ke portofolio
           </Link>
           <h1 className="mt-6 max-w-3xl text-4xl font-extrabold sm:text-5xl lg:text-6xl">{project.title}</h1>
           <p className="mt-5 max-w-2xl text-lg text-slate-brand-500">{project.summary}</p>
@@ -60,15 +60,15 @@ export default function ProjectDetail() {
 
       <section className="container-page grid gap-12 py-24 md:grid-cols-3">
         <Reveal>
-          <h2 className="text-2xl font-bold">The challenge</h2>
+          <h2 className="text-2xl font-bold">Tantangan</h2>
           <p className="mt-4 leading-relaxed text-slate-brand-500">{project.challenge}</p>
         </Reveal>
         <Reveal delay={100}>
-          <h2 className="text-2xl font-bold">Our solution</h2>
+          <h2 className="text-2xl font-bold">Solusi kami</h2>
           <p className="mt-4 leading-relaxed text-slate-brand-500">{project.solution}</p>
         </Reveal>
         <Reveal delay={200} className="rounded-3xl bg-sage-500 p-8 text-white">
-          <h2 className="text-2xl font-bold text-white">Results</h2>
+          <h2 className="text-2xl font-bold text-white">Hasil</h2>
           <ul className="mt-4 space-y-3">
             {project.results.map((r) => (
               <li key={r} className="flex items-center gap-3 font-semibold">
@@ -81,7 +81,7 @@ export default function ProjectDetail() {
 
       <section className="bg-sage-50/60 py-24">
         <div className="container-page">
-          <h2 className="text-3xl font-bold">More projects</h2>
+          <h2 className="text-3xl font-bold">Proyek lainnya</h2>
           <div className="mt-10 grid gap-10 md:grid-cols-2">
             {more.map((p, i) => (
               <ProjectCard key={p.slug} project={p} index={i} />

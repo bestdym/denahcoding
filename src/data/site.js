@@ -1,10 +1,10 @@
 export const site = {
   name: 'Denah Coding',
-  tagline: 'Blueprinting digital products that work.',
+  tagline: 'Merancang produk digital yang bekerja nyata.',
   email: 'hello@denahcoding.com',
   phone: '+62 812-0000-0000',
   whatsapp: 'https://wa.me/6281200000000',
-  address: 'Indonesia, working with clients worldwide',
+  address: 'Indonesia, melayani klien di seluruh dunia',
   socials: [
     { label: 'Instagram', href: 'https://instagram.com/denahcoding' },
     { label: 'LinkedIn', href: 'https://linkedin.com/company/denahcoding' },
@@ -13,68 +13,68 @@ export const site = {
 }
 
 export const navLinks = [
-  { label: 'Services', to: '/services' },
-  { label: 'Work', to: '/work' },
-  { label: 'About', to: '/about' },
+  { label: 'Layanan', to: '/services' },
+  { label: 'Portofolio', to: '/work' },
+  { label: 'Tentang', to: '/about' },
   { label: 'Blog', to: '/blog' },
 ]
 
 export const stats = [
-  { value: '50+', label: 'Projects delivered' },
-  { value: '30+', label: 'Happy clients' },
-  { value: '99.9%', label: 'Uptime on maintained apps' },
-  { value: '4+', label: 'Years of experience' },
+  { value: '50+', label: 'Proyek selesai' },
+  { value: '30+', label: 'Klien puas' },
+  { value: '99.9%', label: 'Uptime aplikasi terkelola' },
+  { value: '4+', label: 'Tahun pengalaman' },
 ]
 
 export const process = [
   {
     step: '01',
     title: 'Discover',
-    text: 'We discuss your needs, research target users and competitors, and align on clear goals and scope.',
-    activities: ['Requirements discussion', 'User & competitor research', 'Goals & scope definition'],
+    text: 'Kami mendiskusikan kebutuhan, meriset target pengguna dan kompetitor, lalu menyepakati tujuan dan scope proyek.',
+    activities: ['Diskusi kebutuhan', 'Riset target user & kompetitor', 'Penentuan tujuan & scope'],
   },
   {
     step: '02',
     title: 'Blueprint',
-    text: 'Page structure, wireframes, user flows, and a clear technical plan with realistic timeline and cost estimates.',
-    activities: ['Page structure & sitemap', 'Wireframes & user flows', 'Technical roadmap', 'Timeline & cost estimate'],
+    text: 'Menyusun struktur halaman, wireframe, user flow, serta roadmap teknis lengkap dengan estimasi waktu dan biaya.',
+    activities: ['Struktur halaman & wireframe', 'User flow & roadmap teknis', 'Estimasi waktu & biaya'],
   },
   {
     step: '03',
     title: 'Design',
-    text: 'Thoughtful UI/UX design with a consistent visual guide and interactive prototypes ready for your feedback.',
-    activities: ['UI/UX interface design', 'Style guide (colors & fonts)', 'Reviewable interactive prototype'],
+    text: 'Merancang UI/UX yang rapi dan konsisten, panduan gaya warna serta font, dan prototype yang bisa direvisi.',
+    activities: ['Desain antarmuka UI/UX', 'Panduan gaya (warna & font)', 'Prototype interaktif siap revisi'],
   },
   {
     step: '04',
     title: 'Build & Test',
-    text: 'Clean frontend and backend engineering, seamless integrations, thorough cross-device testing, and revisions.',
-    activities: ['Frontend & backend coding', 'API & system integrations', 'Cross-device testing & revisions'],
+    text: 'Pengembangan frontend dan backend, integrasi sistem, pengujian di berbagai perangkat, hingga revisi akhir.',
+    activities: ['Coding frontend & backend', 'Integrasi API & sistem', 'Uji lintas perangkat & revisi'],
   },
   {
     step: '05',
     title: 'Launch & Grow',
-    text: 'Smooth deployment with domain and hosting setup, followed by ongoing care so your product stays fast and reliable.',
-    activities: ['Deployment, domain & hosting', 'Maintenance, monitoring & backups', 'Speed & SEO optimization'],
+    text: 'Deploy ke server dengan domain dan hosting, lalu dilanjutkan maintenance, monitoring, backup, serta optimasi.',
+    activities: ['Deploy, domain & hosting', 'Maintenance, monitoring & backup', 'Optimasi kecepatan & SEO'],
   },
 ]
 
 export const reasons = [
   {
-    title: 'Plan-first approach',
-    text: 'Every project starts with a clear blueprint, so scope, timeline, and budget never surprise you.',
+    title: 'Berawal dari rencana yang jelas',
+    text: 'Setiap proyek dimulai dengan blueprint matang, sehingga scope, jadwal, dan biaya tetap terkendali.',
   },
   {
-    title: 'Design + engineering in one team',
-    text: 'Designers and developers work side by side, so what you approve is exactly what gets shipped.',
+    title: 'Desain + coding dalam satu tim',
+    text: 'Desainer dan developer bekerja berdampingan, jadi hasil akhir selalu sesuai dengan desain yang Anda setujui.',
   },
   {
-    title: 'Transparent communication',
-    text: 'Weekly progress reports, shared boards, and a direct line to the people building your product.',
+    title: 'Komunikasi transparan',
+    text: 'Laporan progres rutin setiap minggu dan jalur komunikasi langsung dengan tim yang mengerjakan produk Anda.',
   },
   {
-    title: 'Long-term partnership',
-    text: 'We don’t disappear after launch. Maintenance plans keep your product secure and up to date.',
+    title: 'Partner jangka panjang',
+    text: 'Kami tidak menghilang setelah rilis. Layanan maintenance menjaga produk Anda tetap aman dan berkembang.',
   },
 ]
 
@@ -96,19 +96,19 @@ export const techStack = [
 export const testimonials = [
   {
     quote:
-      'Denah Coding turned a messy idea into a clean, fast web app. The blueprint phase alone saved us weeks of back-and-forth.',
+      'Denah Coding mengubah ide yang masih berantakan menjadi aplikasi web yang cepat dan rapi. Tahap blueprint saja sudah menghemat banyak waktu revisi.',
     name: 'Rina Kartika',
     role: 'Founder, Lumbung Tani',
   },
   {
     quote:
-      'Their UI/UX work lifted our app ratings from 3.6 to 4.7. Communication was clear and they always delivered on time.',
+      'Perbaikan UI/UX dari mereka menaikkan rating aplikasi kami dari 3.6 menjadi 4.7. Komunikasinya jelas dan selalu tepat waktu.',
     name: 'Andi Pratama',
     role: 'Product Manager, KlinikKu',
   },
   {
     quote:
-      'We’ve been on their maintenance plan for over a year with zero downtime incidents and quick turnaround on every request.',
+      'Sudah lebih dari setahun pakai paket maintenance mereka, nol kendala downtime dan responnya cepat setiap ada permintaan.',
     name: 'Sarah Wijaya',
     role: 'Operations Lead, Batik Nusantara',
   },
@@ -116,19 +116,19 @@ export const testimonials = [
 
 export const faqs = [
   {
-    q: 'How long does a typical project take?',
-    a: 'A company website usually takes 3 to 6 weeks. Web or mobile apps range from 2 to 4 months depending on scope. We’ll give you a detailed timeline after the discovery phase.',
+    q: 'Berapa lama waktu pengerjaan satu proyek?',
+    a: 'Website company profile biasanya memakan waktu 3 sampai 6 minggu. Aplikasi web atau mobile berkisar 2 sampai 4 bulan tergantung scope. Estimasi pastinya kami berikan setelah tahap diskusi awal.',
   },
   {
-    q: 'How much does it cost?',
-    a: 'Every project is different. After a free consultation we send a fixed-price proposal broken down by feature, so you know exactly what you’re paying for.',
+    q: 'Berapa biayanya?',
+    a: 'Setiap proyek memiliki kebutuhan yang berbeda. Setelah konsultasi gratis, kami kirimkan proposal harga transparan per fitur agar Anda tahu persis apa yang Anda bayar.',
   },
   {
-    q: 'Do you work with existing codebases?',
-    a: 'Yes. We regularly take over, audit, and improve existing products, from bug fixing to full redesigns and refactors.',
+    q: 'Apakah bisa melanjutkan atau memperbaiki kode yang sudah ada?',
+    a: 'Bisa. Kami terbiasa mengambil alih, mengaudit, dan mengembangkan produk yang sudah berjalan, mulai dari perbaikan bug hingga redesign total.',
   },
   {
-    q: 'What happens after launch?',
-    a: 'You can choose one of our maintenance plans covering monitoring, security updates, backups, bug fixes, and small feature improvements.',
+    q: 'Apa yang terjadi setelah aplikasi rilis?',
+    a: 'Anda bisa memilih paket maintenance kami yang mencakup monitoring, pembaruan keamanan, backup rutin, perbaikan bug, dan penambahan fitur kecil.',
   },
 ]

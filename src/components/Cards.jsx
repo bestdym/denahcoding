@@ -15,7 +15,7 @@ export function ServiceCard({ service, index = 0 }) {
         <h3 className="mt-6 text-xl font-bold">{service.title}</h3>
         <p className="mt-3 flex-1 text-sm leading-relaxed text-slate-brand-500">{service.short}</p>
         <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-sage-600">
-          Learn more <Icon name="arrow" className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+          Selengkapnya <Icon name="arrow" className="h-4 w-4 transition-transform group-hover:translate-x-1" />
         </span>
       </Link>
     </Reveal>
@@ -80,7 +80,7 @@ export function PostCard({ post, index = 0 }) {
         <div className="flex flex-1 flex-col p-6">
           <div className="flex items-center gap-3 text-xs">
             <span className="rounded-full bg-sage-50 px-3 py-1 font-semibold text-sage-600">{post.category}</span>
-            <span className="text-slate-brand-500">{post.readingTime} min read</span>
+            <span className="text-slate-brand-500">{post.readingTime} menit baca</span>
           </div>
           <h3 className="mt-4 text-lg leading-snug font-bold transition-colors group-hover:text-sage-600">
             {post.title}

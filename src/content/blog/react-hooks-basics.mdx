@@ -1,19 +1,19 @@
 ---
-title: 'Getting Started with React Hooks: useState & useEffect'
-excerpt: 'A practical, beginner-friendly guide to the two hooks you will use in almost every React component.'
+title: 'Mengenal React Hooks: useState & useEffect'
+excerpt: 'Panduan praktis dan ramah pemula untuk dua hook yang hampir pasti dipakai di setiap komponen React.'
 date: '2026-12-10'
 category: 'React'
 readingTime: 6
-author: 'Denah Coding Team'
+author: 'Tim Denah Coding'
 snippet: "const [count, setCount] = useState(0)\nuseEffect(() => {\n  document.title = count\n}, [count])"
-tags: ['react', 'hooks', 'beginner']
+tags: ['react', 'hooks', 'pemula']
 ---
 
-Hooks let you use state and other React features inside function components. In this tutorial we'll cover the two you'll reach for most often: **`useState`** and **`useEffect`**.
+Hooks memungkinkan kita memakai state dan fitur React lainnya di dalam function component. Di tutorial ini kita bahas dua hook yang paling sering dipakai: **`useState`** dan **`useEffect`**.
 
-## useState: remembering values
+## useState: menyimpan nilai
 
-`useState` gives a component its own memory. It returns the current value and a function to update it.
+`useState` memberi komponen sebuah memori sendiri. Hook ini mengembalikan nilai saat ini dan fungsi untuk memperbaruinya.
 
 ```jsx
 import { useState } from 'react'
@@ -23,19 +23,19 @@ export default function Counter() {
 
   return (
     <button onClick={() => setCount(count + 1)}>
-      Clicked {count} times
+      Diklik {count} kali
     </button>
   )
 }
 ```
 
 <Callout type="tip">
-  **Tip:** when the new state depends on the previous one, use the updater form: `setCount((c) => c + 1)`.
+  **Tips:** jika nilai baru bergantung pada nilai sebelumnya, gunakan bentuk updater: `setCount((c) => c + 1)`.
 </Callout>
 
-## useEffect: syncing with the outside world
+## useEffect: sinkronisasi dengan dunia luar
 
-`useEffect` runs code *after* render. Use it to sync with things outside React: the document title, timers, subscriptions, or fetching data.
+`useEffect` menjalankan kode *setelah* komponen dirender. Gunakan untuk hal di luar React seperti judul halaman, timer, subscription, atau mengambil data.
 
 ```jsx
 import { useEffect, useState } from 'react'
@@ -45,25 +45,25 @@ export default function Clock() {
 
   useEffect(() => {
     const id = setInterval(() => setTime(new Date()), 1000)
-    return () => clearInterval(id) // cleanup!
+    return () => clearInterval(id) // bersihkan timer!
   }, [])
 
   return <p>{time.toLocaleTimeString()}</p>
 }
 ```
 
-The second argument is the **dependency array**:
+Argumen kedua adalah **dependency array**:
 
-| Dependencies | When the effect runs |
+| Dependency | Kapan effect dijalankan |
 | --- | --- |
-| none | after every render |
-| `[]` | once, after the first render |
-| `[a, b]` | whenever `a` or `b` changes |
+| tidak ada | setiap selesai render |
+| `[]` | sekali saja setelah render pertama |
+| `[a, b]` | setiap nilai `a` atau `b` berubah |
 
 <Callout type="warning">
-  Always return a cleanup function for intervals and subscriptions, otherwise you'll leak memory.
+  Selalu kembalikan fungsi cleanup untuk interval dan subscription agar tidak terjadi memory leak.
 </Callout>
 
-## Wrapping up
+## Penutup
 
-With `useState` and `useEffect` you can already build most interactive UIs. Next up, we'll look at `useMemo` and `useCallback` for performance.
+Dengan `useState` dan `useEffect`, Anda sudah bisa membangun sebagian besar antarmuka interaktif. Selanjutnya kita akan membahas `useMemo` dan `useCallback` untuk optimasi performa.

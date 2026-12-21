@@ -21,22 +21,22 @@ function Hero() {
           </Reveal>
           <Reveal delay={80}>
             <h1 className="mt-6 text-4xl leading-[1.05] font-extrabold sm:text-5xl lg:text-[4rem]">
-              We blueprint &amp; build <span className="text-sage-500">digital products</span> that grow your
-              business.
+              Kami merancang &amp; membangun <span className="text-sage-500">produk digital</span> untuk membesarkan
+              bisnis Anda.
             </h1>
           </Reveal>
           <Reveal delay={160}>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-slate-brand-500">
-              Denah Coding is a web &amp; mobile development studio. We design intuitive UI/UX, engineer reliable
-              apps, and keep them running smoothly long after launch.
+              Denah Coding adalah studio pembuatan website &amp; aplikasi mobile. Kami merancang UI/UX yang
+              intuitif, membangun aplikasi andal, dan merawatnya agar tetap optimal setelah rilis.
             </p>
           </Reveal>
           <Reveal delay={240} className="mt-9 flex flex-wrap gap-3">
             <Button to="/contact" arrow>
-              Start your project
+              Mulai proyek Anda
             </Button>
             <Button to="/work" variant="outline">
-              View our work
+              Lihat portofolio
             </Button>
           </Reveal>
           <Reveal delay={320} className="mt-12 flex items-center gap-4">
@@ -53,7 +53,7 @@ function Hero() {
               ))}
             </div>
             <p className="text-sm text-slate-brand-500">
-              <span className="font-bold text-slate-brand-900">30+ clients</span> trust us with their products
+              <span className="font-bold text-slate-brand-900">30+ klien</span> mempercayakan produknya kepada kami
             </p>
           </Reveal>
         </div>
@@ -85,8 +85,8 @@ function Hero() {
               <Icon name="check" className="h-5 w-5" />
             </span>
             <div>
-              <p className="text-sm font-bold text-slate-brand-900">Deployed to production</p>
-              <p className="text-xs text-slate-brand-500">Lighthouse score 98</p>
+              <p className="text-sm font-bold text-slate-brand-900">Berhasil dirilis ke produksi</p>
+              <p className="text-xs text-slate-brand-500">Skor Lighthouse 98</p>
             </div>
           </div>
 
@@ -113,7 +113,7 @@ function TechMarquee() {
     <section className="border-y border-slate-brand-900/5 bg-white py-8">
       <div className="container-page flex flex-col items-center gap-6 md:flex-row">
         <p className="shrink-0 text-xs font-semibold tracking-[0.2em] text-slate-brand-500 uppercase">
-          Technologies we use
+          Teknologi yang kami gunakan
         </p>
         <div className="relative w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
           <div className="animate-marquee flex w-max gap-12">
@@ -134,11 +134,11 @@ function Services() {
     <section className="container-page py-24">
       <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
         <SectionHeading
-          eyebrow="What we do"
-          title="End-to-end services, from first sketch to long-term care."
+          eyebrow="Layanan kami"
+          title="Layanan lengkap, dari sketsa awal hingga perawatan jangka panjang."
         />
         <Button to="/services" variant="outline" arrow className="shrink-0">
-          All services
+          Semua layanan
         </Button>
       </div>
       <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -159,9 +159,9 @@ function WhyUs() {
         <div>
           <SectionHeading
             light
-            eyebrow="Why Denah Coding"
-            title="Every great product starts with a great plan."
-            text="“Denah” means floor plan. Just like architects, we never start building without a clear blueprint. That’s how we deliver on time, on budget, and on point."
+            eyebrow="Mengapa Denah Coding"
+            title="Setiap produk hebat dimulai dari rencana yang matang."
+            text="Layaknya seorang arsitek, kami tidak pernah mulai membangun tanpa denah yang jelas. Itulah cara kami bekerja tepat waktu, tepat biaya, dan tepat sasaran."
           />
           <div className="mt-12 grid grid-cols-2 gap-6">
             {stats.map((s, i) => (
@@ -226,9 +226,9 @@ function Process() {
     <section className="container-page py-24">
       <SectionHeading
         align="center"
-        eyebrow="How we work"
-        title="A simple, transparent process"
-        text="Five clear phases so you always know where your project stands."
+        eyebrow="Cara kerja kami"
+        title="Proses yang simpel dan transparan"
+        text="Lima fase jelas agar Anda selalu tahu perkembangan proyek Anda."
       />
 
       <div className="mt-16 grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
@@ -310,7 +310,7 @@ function Process() {
             style={{ animation: 'slideIn 0.45s cubic-bezier(0.22, 1, 0.36, 1)' }}
           >
             <span className="inline-flex items-center rounded-full bg-sage-50 px-3 py-1 text-xs font-bold text-sage-600">
-              Phase {current.step}
+              Fase {current.step}
             </span>
             <h3 className="mt-4 text-3xl leading-tight font-bold text-slate-brand-900 sm:text-4xl">
               {current.title}
@@ -321,7 +321,7 @@ function Process() {
 
             {current.activities?.length > 0 && (
               <div className="mt-8">
-                <p className="text-sm font-bold text-slate-brand-900">Key Activities</p>
+                <p className="text-sm font-bold text-slate-brand-900">Aktivitas Utama</p>
                 <ul className="mt-4 space-y-3">
                   {current.activities.map((item) => (
                     <li key={item} className="flex items-center gap-3 text-sm text-slate-brand-600 sm:text-base">
@@ -344,7 +344,7 @@ function Process() {
                 <button
                   key={p.step}
                   type="button"
-                  aria-label={`Show phase ${p.step}: ${p.title}`}
+                  aria-label={`Tampilkan fase ${p.step}: ${p.title}`}
                   onClick={() => setActive(i)}
                   className={`relative h-2.5 cursor-pointer overflow-hidden rounded-full transition-all duration-300 ${
                     isActive
@@ -374,9 +374,9 @@ function Work() {
     <section className="bg-sage-50/60 py-24">
       <div className="container-page">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <SectionHeading eyebrow="Selected work" title="Products we’re proud of" />
+          <SectionHeading eyebrow="Portofolio pilihan" title="Produk yang kami banggakan" />
           <Button to="/work" variant="outline" arrow className="shrink-0">
-            All projects
+            Semua proyek
           </Button>
         </div>
         <div className="mt-14 grid gap-10 md:grid-cols-2">
@@ -392,7 +392,7 @@ function Work() {
 function Testimonials() {
   return (
     <section className="container-page py-24">
-      <SectionHeading align="center" eyebrow="Testimonials" title="What our clients say" />
+      <SectionHeading align="center" eyebrow="Testimoni" title="Kata klien kami" />
       <div className="mt-14 grid gap-6 md:grid-cols-3">
         {testimonials.map((t, i) => (
           <Reveal
@@ -428,12 +428,12 @@ function LatestPosts() {
       <div className="container-page">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <SectionHeading
-            eyebrow="Learn with us"
-            title="Free coding tutorials & insights"
-            text="We share what we learn building real products: tutorials, best practices, and behind-the-scenes."
+            eyebrow="Belajar bersama kami"
+            title="Tutorial coding & insight gratis"
+            text="Kami membagikan hal yang kami pelajari saat membangun produk nyata: tutorial, praktik terbaik, dan catatan teknis."
           />
           <Button to="/blog" variant="outline" arrow className="shrink-0">
-            Visit the blog
+            Kunjungi blog
           </Button>
         </div>
         <div className="mt-14 grid gap-6 md:grid-cols-3">
@@ -453,8 +453,8 @@ function Faq() {
       <div className="lg:col-span-2">
         <SectionHeading
           eyebrow="FAQ"
-          title="Questions? We’ve got answers."
-          text="Can’t find what you’re looking for? Reach out and we’ll reply within a day."
+          title="Ada pertanyaan? Ini jawabannya."
+          text="Belum menemukan yang Anda cari? Hubungi kami dan kami balas dalam 1 hari kerja."
         />
       </div>
       <div className="divide-y divide-slate-brand-900/8 lg:col-span-3">

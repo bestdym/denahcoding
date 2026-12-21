@@ -15,9 +15,9 @@ export default function Contact() {
   // No backend yet: opens the visitor's email client with the form pre-filled.
   const submit = (e) => {
     e.preventDefault()
-    const body = `Name: ${form.name}\nEmail: ${form.email}\nCompany: ${form.company}\nService: ${form.service}\n\n${form.message}`
+    const body = `Nama: ${form.name}\nEmail: ${form.email}\nPerusahaan: ${form.company}\nLayanan: ${form.service}\n\n${form.message}`
     window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(
-      `New project inquiry from ${form.name}`,
+      `Pertanyaan proyek baru dari ${form.name}`,
     )}&body=${encodeURIComponent(body)}`
     setSent(true)
   }
@@ -28,17 +28,17 @@ export default function Contact() {
   return (
     <>
       <PageHeader
-        eyebrow="Contact"
-        title="Let’s build something great together."
-        text="Tell us about your project and we’ll reply within one business day with next steps."
+        eyebrow="Kontak"
+        title="Mari bangun sesuatu yang hebat bersama."
+        text="Ceritakan proyek Anda dan kami akan membalas dalam 1 hari kerja dengan langkah selanjutnya."
       />
       <section className="container-page grid gap-12 py-20 lg:grid-cols-5">
         <Reveal className="space-y-6 lg:col-span-2">
           {[
             { icon: 'mail', label: 'Email', value: site.email, href: `mailto:${site.email}` },
             { icon: 'phone', label: 'WhatsApp', value: site.phone, href: site.whatsapp },
-            { icon: 'pin', label: 'Location', value: site.address },
-            { icon: 'clock', label: 'Working hours', value: 'Mon to Fri, 09:00 to 18:00 (WIB)' },
+            { icon: 'pin', label: 'Lokasi', value: site.address },
+            { icon: 'clock', label: 'Jam kerja', value: 'Senin sampai Jumat, 09:00 sampai 18:00 WIB' },
           ].map((c) => (
             <div key={c.label} className="flex items-start gap-4">
               <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-sage-50 text-sage-600">
@@ -57,10 +57,10 @@ export default function Contact() {
             </div>
           ))}
           <div className="rounded-3xl bg-slate-brand-900 p-8 text-white">
-            <h3 className="text-xl font-bold text-white">Prefer a quick chat?</h3>
-            <p className="mt-2 text-sm text-white/70">Message us on WhatsApp for a fast response.</p>
+            <h3 className="text-xl font-bold text-white">Lebih suka ngobrol cepat?</h3>
+            <p className="mt-2 text-sm text-white/70">Kirim pesan lewat WhatsApp untuk respon lebih cepat.</p>
             <Button href={site.whatsapp} variant="primary" arrow className="mt-6">
-              Chat on WhatsApp
+              Chat di WhatsApp
             </Button>
           </div>
         </Reveal>
@@ -72,8 +72,8 @@ export default function Contact() {
           >
             <div className="grid gap-5 sm:grid-cols-2">
               <label className="block">
-                <span className="mb-2 block text-sm font-semibold text-slate-brand-900">Name *</span>
-                <input required value={form.name} onChange={update('name')} className={input} placeholder="John Doe" />
+                <span className="mb-2 block text-sm font-semibold text-slate-brand-900">Nama *</span>
+                <input required value={form.name} onChange={update('name')} className={input} placeholder="Budi Santoso" />
               </label>
               <label className="block">
                 <span className="mb-2 block text-sm font-semibold text-slate-brand-900">Email *</span>
@@ -83,16 +83,16 @@ export default function Contact() {
                   value={form.email}
                   onChange={update('email')}
                   className={input}
-                  placeholder="john@company.com"
+                  placeholder="budi@perusahaan.com"
                 />
               </label>
             </div>
             <label className="block">
-              <span className="mb-2 block text-sm font-semibold text-slate-brand-900">Company</span>
-              <input value={form.company} onChange={update('company')} className={input} placeholder="Company name" />
+              <span className="mb-2 block text-sm font-semibold text-slate-brand-900">Perusahaan / Usaha</span>
+              <input value={form.company} onChange={update('company')} className={input} placeholder="Nama perusahaan" />
             </label>
             <div>
-              <span className="mb-2 block text-sm font-semibold text-slate-brand-900">I’m interested in</span>
+              <span className="mb-2 block text-sm font-semibold text-slate-brand-900">Saya tertarik dengan</span>
               <div className="flex flex-wrap gap-2">
                 {services.map((s) => (
                   <button
@@ -111,22 +111,22 @@ export default function Contact() {
               </div>
             </div>
             <label className="block">
-              <span className="mb-2 block text-sm font-semibold text-slate-brand-900">Project details *</span>
+              <span className="mb-2 block text-sm font-semibold text-slate-brand-900">Detail proyek *</span>
               <textarea
                 required
                 rows={5}
                 value={form.message}
                 onChange={update('message')}
                 className={input}
-                placeholder="Tell us about your goals, timeline, and anything else we should know."
+                placeholder="Ceritakan tujuan, target waktu, dan detail lain tentang proyek Anda."
               />
             </label>
             <Button type="submit" arrow className="w-full sm:w-auto">
-              Send message
+              Kirim pesan
             </Button>
             {sent && (
               <p className="text-sm text-sage-600">
-                Thanks! Your email client should open. If not, write to us at {site.email}.
+                Terima kasih! Aplikasi email Anda akan terbuka. Jika tidak, kirim email ke {site.email}.
               </p>
             )}
           </form>

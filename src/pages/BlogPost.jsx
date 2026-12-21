@@ -35,7 +35,7 @@ export default function BlogPost() {
           <div className="absolute -top-20 -right-20 h-80 w-80 rounded-full bg-sage-500/20 blur-3xl" />
           <div className="relative mx-auto max-w-3xl px-5 sm:px-8">
             <Link to="/blog" className="inline-flex items-center gap-2 text-sm font-semibold text-sage-300">
-              <Icon name="arrow" className="h-4 w-4 rotate-180" /> All articles
+              <Icon name="arrow" className="h-4 w-4 rotate-180" /> Semua artikel
             </Link>
             <div className="mt-8 flex flex-wrap items-center gap-3 text-sm">
               <span className="rounded-full bg-sage-500 px-3 py-1 text-xs font-semibold text-white">
@@ -43,7 +43,7 @@ export default function BlogPost() {
               </span>
               <span className="text-white/60">{post.dateLabel}</span>
               <span className="text-white/30">•</span>
-              <span className="text-white/60">{post.readingTime} min read</span>
+              <span className="text-white/60">{post.readingTime} menit baca</span>
             </div>
             <h1 className="mt-5 text-3xl leading-tight font-extrabold text-white sm:text-5xl">{post.title}</h1>
             <p className="mt-5 text-lg text-white/70">{post.excerpt}</p>
@@ -52,7 +52,7 @@ export default function BlogPost() {
                 <LogoMark className="h-7 w-7" />
               </span>
               <div>
-                <p className="font-semibold text-white">{post.author || 'Denah Coding Team'}</p>
+                <p className="font-semibold text-white">{post.author || 'Tim Denah Coding'}</p>
                 <p className="text-xs text-white/50">Denah Coding</p>
               </div>
             </div>
@@ -81,7 +81,7 @@ export default function BlogPost() {
       {related.length > 0 && (
         <section className="bg-sage-50/60 py-20">
           <div className="container-page">
-            <h2 className="text-3xl font-bold">Keep learning</h2>
+            <h2 className="text-3xl font-bold">Lanjut belajar</h2>
             <div className="mt-10 grid gap-6 md:grid-cols-3">
               {related.map((p, i) => (
                 <PostCard key={p.slug} post={p} index={i} />

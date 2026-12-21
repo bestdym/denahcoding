@@ -16,10 +16,10 @@ export default function ServiceDetail() {
 
   return (
     <>
-      <PageHeader eyebrow="Service" title={service.title} text={service.short}>
+      <PageHeader eyebrow="Layanan" title={service.title} text={service.short}>
         <div className="mt-8">
           <Button to="/contact" arrow>
-            Discuss your project
+            Diskusikan proyek Anda
           </Button>
         </div>
       </PageHeader>
@@ -27,11 +27,11 @@ export default function ServiceDetail() {
       <section className="container-page grid gap-16 py-24 lg:grid-cols-3">
         <div className="lg:col-span-2">
           <Reveal>
-            <h2 className="text-2xl font-bold sm:text-3xl">Overview</h2>
+            <h2 className="text-2xl font-bold sm:text-3xl">Ringkasan</h2>
             <p className="mt-4 text-lg leading-relaxed text-slate-brand-500">{service.description}</p>
           </Reveal>
           <Reveal className="mt-12">
-            <h2 className="text-2xl font-bold sm:text-3xl">What’s included</h2>
+            <h2 className="text-2xl font-bold sm:text-3xl">Yang Anda dapatkan</h2>
             <ul className="mt-6 grid gap-4 sm:grid-cols-2">
               {service.features.map((f) => (
                 <li key={f} className="flex items-start gap-3 rounded-2xl border border-slate-brand-900/8 p-5">
@@ -50,7 +50,7 @@ export default function ServiceDetail() {
             <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-sage-500">
               <Icon name={service.icon} className="h-7 w-7" />
             </span>
-            <h3 className="mt-6 text-lg font-bold text-white">Tools &amp; technologies</h3>
+            <h3 className="mt-6 text-lg font-bold text-white">Tools &amp; teknologi</h3>
             <div className="mt-4 flex flex-wrap gap-2">
               {service.stack.map((t) => (
                 <span key={t} className="rounded-full bg-white/10 px-3 py-1.5 text-xs font-medium">
@@ -60,7 +60,7 @@ export default function ServiceDetail() {
             </div>
           </Reveal>
           <Reveal className="rounded-3xl border border-slate-brand-900/8 p-8">
-            <h3 className="text-lg font-bold">Other services</h3>
+            <h3 className="text-lg font-bold">Layanan lainnya</h3>
             <ul className="mt-4 space-y-3">
               {others.map((o) => (
                 <li key={o.slug}>
