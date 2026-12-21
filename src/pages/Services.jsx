@@ -21,8 +21,10 @@ export default function Services() {
           ))}
         </div>
       </section>
-      <section className="bg-slate-brand-900 py-24">
-        <div className="container-page">
+      <section className="relative overflow-hidden bg-slate-brand-900 py-24">
+        <div className="grid-bg-dark absolute inset-0" />
+        <div className="absolute -right-40 -bottom-40 h-[28rem] w-[28rem] rounded-full border-[80px] border-sage-500/20" />
+        <div className="container-page relative">
           <SectionHeading light eyebrow="Proses kami" title="Dari denah menuju peluncuran dan pengembangan" />
           <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
             {process.map((p, i) => (
