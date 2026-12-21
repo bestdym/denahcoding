@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import Button from '../components/Button.jsx'
 import { PostCard, ProjectCard, ServiceCard } from '../components/Cards.jsx'
 import CTASection from '../components/CTASection.jsx'
@@ -194,26 +194,176 @@ function WhyUs() {
   )
 }
 
+const nodePositions = [
+  'left-1/2 top-[12%] -translate-x-1/2 -translate-y-1/2',
+  'left-[86.1%] top-[38.3%] -translate-x-1/2 -translate-y-1/2',
+  'left-[72.3%] top-[80.7%] -translate-x-1/2 -translate-y-1/2',
+  'left-[27.7%] top-[80.7%] -translate-x-1/2 -translate-y-1/2',
+  'left-[13.9%] top-[38.3%] -translate-x-1/2 -translate-y-1/2',
+]
+
+const cycleArcs = [
+  'M 257 59 A 152 152 0 0 1 320 106',
+  'M 352 211 A 152 152 0 0 1 326 285',
+  'M 237 347 A 152 152 0 0 1 163 347',
+  'M 74 285 A 152 152 0 0 1 48 211',
+  'M 80 106 A 152 152 0 0 1 143 59',
+]
+
 function Process() {
+  const [active, setActive] = useState(0)
+
+  useEffect(() => {
+    const id = setTimeout(() => {
+      setActive((prev) => (prev + 1) % process.length)
+    }, 5000)
+    return () => clearTimeout(id)
+  }, [active])
+
+  const current = process[active]
+
   return (
     <section className="container-page py-24">
       <SectionHeading
         align="center"
         eyebrow="How we work"
         title="A simple, transparent process"
-        text="Four clear phases so you always know where your project stands."
+        text="Five clear phases so you always know where your project stands."
       />
-      <div className="relative mt-16 grid gap-8 md:grid-cols-4">
-        <div className="absolute top-7 right-[12%] left-[12%] hidden h-px border-t-2 border-dashed border-sage-200 md:block" />
-        {process.map((p, i) => (
-          <Reveal key={p.step} delay={i * 100} className="relative text-center">
-            <span className="relative mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-sage-500 font-bold text-white ring-8 ring-white">
-              {p.step}
+
+      <div className="mt-16 grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
+        {/* Left: Circular Cycle Diagram */}
+        <Reveal className="relative mx-auto aspect-square w-full max-w-[340px] sm:max-w-[440px] lg:col-span-6">
+          {/* Dashed circle path with clockwise arrows */}
+          <svg viewBox="0 0 400 400" className="h-full w-full" aria-hidden="true">
+            <defs>
+              <marker
+                id="cycle-arrow"
+                viewBox="0 0 10 10"
+                refX="6"
+                refY="5"
+                markerWidth="5"
+                markerHeight="5"
+                orient="auto"
+              >
+                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#7a9a84" />
+              </marker>
+            </defs>
+            {/* 5 dashed arcs between the 5 nodes */}
+            {cycleArcs.map((d, i) => (
+              <path
+                key={d}
+                d={d}
+                fill="none"
+                stroke={active === i ? '#5c7865' : '#9aa6ae'}
+                strokeWidth={active === i ? '2' : '1.5'}
+                strokeDasharray="4 4"
+                markerEnd="url(#cycle-arrow)"
+                className="transition-colors duration-500"
+              />
+            ))}
+          </svg>
+
+          {/* Center Logo Ring */}
+          <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
+            <div className="flex h-36 w-36 items-center justify-center rounded-full bg-slate-brand-50/90 shadow-inner sm:h-48 sm:w-48">
+              <div className="flex h-24 w-24 items-center justify-center rounded-full bg-white shadow-sm sm:h-32 sm:w-32">
+                <LogoMark className="h-12 w-12 sm:h-16 sm:w-16" />
+              </div>
+            </div>
+          </div>
+
+          {/* Step Node Buttons */}
+          {process.map((p, i) => {
+            const isActive = active === i
+            return (
+              <button
+                key={p.step}
+                type="button"
+                onClick={() => setActive(i)}
+                className={`absolute ${nodePositions[i]} flex min-w-[96px] cursor-pointer flex-col items-center rounded-xl border px-3 py-2 text-center transition-all duration-300 sm:min-w-[126px] sm:px-5 sm:py-3 ${
+                  isActive
+                    ? 'scale-105 border-sage-400 bg-white shadow-lg shadow-sage-500/25 ring-2 ring-sage-200/70'
+                    : 'border-slate-brand-900/10 bg-white/95 shadow-sm hover:border-sage-300'
+                }`}
+              >
+                <span
+                  className={`text-xs font-bold transition-colors sm:text-sm ${
+                    isActive ? 'text-sage-600' : 'text-slate-brand-900'
+                  }`}
+                >
+                  {p.step}
+                </span>
+                <span className="mt-0.5 text-[11px] font-semibold whitespace-nowrap text-slate-brand-800 sm:text-xs">
+                  {p.title}
+                </span>
+              </button>
+            )
+          })}
+        </Reveal>
+
+        {/* Right: Sliding Detail Panel */}
+        <div className="lg:col-span-6">
+          <div
+            key={current.step}
+            className="min-h-[260px]"
+            style={{ animation: 'slideIn 0.45s cubic-bezier(0.22, 1, 0.36, 1)' }}
+          >
+            <span className="inline-flex items-center rounded-full bg-sage-50 px-3 py-1 text-xs font-bold text-sage-600">
+              Phase {current.step}
             </span>
-            <h3 className="mt-6 text-xl font-bold">{p.title}</h3>
-            <p className="mt-2 text-sm leading-relaxed text-slate-brand-500">{p.text}</p>
-          </Reveal>
-        ))}
+            <h3 className="mt-4 text-3xl leading-tight font-bold text-slate-brand-900 sm:text-4xl">
+              {current.title}
+            </h3>
+            <p className="mt-4 max-w-lg text-base leading-relaxed text-slate-brand-500">
+              {current.text}
+            </p>
+
+            {current.activities?.length > 0 && (
+              <div className="mt-8">
+                <p className="text-sm font-bold text-slate-brand-900">Key Activities</p>
+                <ul className="mt-4 space-y-3">
+                  {current.activities.map((item) => (
+                    <li key={item} className="flex items-center gap-3 text-sm text-slate-brand-600 sm:text-base">
+                      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-slate-brand-700 text-white">
+                        <Icon name="check" className="h-3.5 w-3.5" />
+                      </span>
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
+
+          {/* Pagination Dots */}
+          <div className="mt-10 flex items-center gap-2.5">
+            {process.map((p, i) => {
+              const isActive = active === i
+              return (
+                <button
+                  key={p.step}
+                  type="button"
+                  aria-label={`Show phase ${p.step}: ${p.title}`}
+                  onClick={() => setActive(i)}
+                  className={`relative h-2.5 cursor-pointer overflow-hidden rounded-full transition-all duration-300 ${
+                    isActive
+                      ? 'w-10 bg-sage-200'
+                      : 'w-2.5 bg-sage-200 hover:bg-sage-300'
+                  }`}
+                >
+                  {isActive && (
+                    <span
+                      key={active}
+                      className="absolute inset-0 origin-left rounded-full bg-sage-500"
+                      style={{ animation: 'progressBar 5s linear forwards' }}
+                    />
+                  )}
+                </button>
+              )
+            })}
+          </div>
+        </div>
       </div>
     </section>
   )

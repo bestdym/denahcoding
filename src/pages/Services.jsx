@@ -24,7 +24,7 @@ export default function Services() {
       <section className="bg-slate-brand-900 py-24">
         <div className="container-page">
           <SectionHeading light eyebrow="Our process" title="From blueprint to launch and beyond" />
-          <div className="mt-14 grid gap-6 md:grid-cols-4">
+          <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
             {process.map((p, i) => (
               <Reveal key={p.step} delay={i * 80} className="rounded-2xl border border-white/10 bg-white/5 p-6">
                 <span className="text-sm font-bold text-sage-300">{p.step}</span>

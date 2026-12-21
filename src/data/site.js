@@ -30,22 +30,32 @@ export const process = [
   {
     step: '01',
     title: 'Discover',
-    text: 'We dig into your goals, users, and constraints to map out exactly what needs to be built, and why.',
+    text: 'We discuss your needs, research target users and competitors, and align on clear goals and scope.',
+    activities: ['Requirements discussion', 'User & competitor research', 'Goals & scope definition'],
   },
   {
     step: '02',
     title: 'Blueprint',
-    text: 'Wireframes, user flows, and a technical plan. Your product’s “denah”, the floor plan before we build.',
+    text: 'Page structure, wireframes, user flows, and a clear technical plan with realistic timeline and cost estimates.',
+    activities: ['Page structure & sitemap', 'Wireframes & user flows', 'Technical roadmap', 'Timeline & cost estimate'],
   },
   {
     step: '03',
-    title: 'Design & Build',
-    text: 'Pixel-perfect UI and clean, tested code shipped in short sprints with regular demos.',
+    title: 'Design',
+    text: 'Thoughtful UI/UX design with a consistent visual guide and interactive prototypes ready for your feedback.',
+    activities: ['UI/UX interface design', 'Style guide (colors & fonts)', 'Reviewable interactive prototype'],
   },
   {
     step: '04',
-    title: 'Launch & Care',
-    text: 'Deployment, monitoring, and ongoing maintenance so your product keeps getting better.',
+    title: 'Build & Test',
+    text: 'Clean frontend and backend engineering, seamless integrations, thorough cross-device testing, and revisions.',
+    activities: ['Frontend & backend coding', 'API & system integrations', 'Cross-device testing & revisions'],
+  },
+  {
+    step: '05',
+    title: 'Launch & Grow',
+    text: 'Smooth deployment with domain and hosting setup, followed by ongoing care so your product stays fast and reliable.',
+    activities: ['Deployment, domain & hosting', 'Maintenance, monitoring & backups', 'Speed & SEO optimization'],
   },
 ]
 
