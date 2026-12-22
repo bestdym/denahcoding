@@ -18,49 +18,33 @@ function Hero() {
       <div className="container-page relative grid items-center gap-16 lg:grid-cols-2">
         <div>
           <Reveal>
-            <a
-              href="#paket"
-              className="group inline-flex flex-col gap-1 rounded-3xl border border-sage-200 bg-white/95 px-6 py-4 shadow-md shadow-sage-500/10 transition hover:-translate-y-0.5 hover:border-sage-400 hover:shadow-lg hover:shadow-sage-500/15"
-            >
-              <span className="inline-flex items-center gap-2 text-sm font-semibold text-slate-brand-600 sm:text-base">
-                <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-sage-500" />
-                Jasa pembuatan website mulai dari
-              </span>
-              <span className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                <span className="text-3xl font-extrabold tracking-tight text-sage-600 sm:text-4xl">
-                  Rp 700.000
-                </span>
-                <span className="text-lg font-semibold text-slate-brand-400 line-through sm:text-xl">
-                  Rp 1.500.000
-                </span>
-                <span className="inline-flex items-center gap-1 rounded-full bg-sage-50 px-2.5 py-1 text-xs font-bold text-sage-700">
-                  Hemat 53%
-                </span>
-                <Icon
-                  name="arrow"
-                  className="h-5 w-5 self-center text-sage-500 transition-transform group-hover:translate-x-1"
-                />
-              </span>
-            </a>
-          </Reveal>
-          <Reveal delay={80}>
-            <h1 className="mt-6 text-4xl leading-[1.05] font-extrabold sm:text-5xl lg:text-[4rem]">
-              Kami merancang &amp; membangun <span className="text-sage-500">produk digital</span> untuk membesarkan
-              bisnis Anda.
+            <h1 className="text-4xl leading-[1.08] font-extrabold sm:text-5xl lg:text-[4rem]">
+              Bangun <span className="text-sage-500">produk digital</span> untuk bisnis Anda.
             </h1>
           </Reveal>
           <Reveal delay={160}>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-slate-brand-500">
-              Denah Coding adalah studio pembuatan website &amp; aplikasi mobile. Kami merancang UI/UX yang
-              intuitif, membangun aplikasi andal, dan merawatnya agar tetap optimal setelah rilis.
+              Denah Coding membantu bisnis Anda tumbuh lewat website &amp; aplikasi mobile. Dari rancangan UI/UX,
+              pengembangan, hingga perawatan setelah rilis, semua kami tangani dengan proses yang transparan.
             </p>
+            <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-medium text-slate-brand-700">
+              {['Gratis konsultasi', 'Revisi desain', 'Garansi maintenance'].map((item) => (
+                <span key={item} className="inline-flex items-center gap-1.5">
+                  <Icon name="check" className="h-4 w-4 text-sage-500" />
+                  {item}
+                </span>
+              ))}
+            </div>
           </Reveal>
-          <Reveal delay={240} className="mt-9 flex flex-wrap gap-3">
-            <Button to="/contact" arrow>
-              Mulai proyek Anda
+          <Reveal delay={240} className="mt-8 flex flex-wrap gap-3">
+            <Button
+              href={`${site.whatsapp}?text=${encodeURIComponent('Halo Denah Coding, saya ingin konsultasi gratis.')}`}
+              arrow
+            >
+              Konsultasi Gratis
             </Button>
             <Button to="/work" variant="outline">
-              Lihat portofolio
+              Lihat Portofolio
             </Button>
           </Reveal>
           <Reveal delay={320} className="mt-12 flex items-center gap-4">
@@ -516,32 +500,39 @@ function Work() {
 }
 
 function Testimonials() {
+  const items = [...testimonials, ...testimonials]
   return (
-    <section className="container-page py-24">
-      <SectionHeading align="center" eyebrow="Testimoni" title="Kata klien kami" />
-      <div className="mt-14 grid gap-6 md:grid-cols-3">
-        {testimonials.map((t, i) => (
-          <Reveal
-            key={t.name}
-            delay={i * 100}
-            className="flex flex-col rounded-3xl border border-slate-brand-900/8 bg-white p-8"
-          >
-            <span className="font-serif text-6xl leading-none text-sage-300">“</span>
-            <p className="mt-2 flex-1 leading-relaxed text-slate-brand-700">{t.quote}</p>
-            <div className="mt-8 flex items-center gap-3 border-t border-slate-brand-900/5 pt-6">
-              <span className="flex h-11 w-11 items-center justify-center rounded-full bg-slate-brand-700 text-sm font-bold text-white">
-                {t.name
-                  .split(' ')
-                  .map((n) => n[0])
-                  .join('')}
-              </span>
-              <div>
-                <p className="font-bold text-slate-brand-900">{t.name}</p>
-                <p className="text-xs text-slate-brand-500">{t.role}</p>
+    <section className="overflow-hidden py-24">
+      <div className="container-page">
+        <SectionHeading align="center" eyebrow="Testimoni" title="Kata klien kami" />
+      </div>
+      <div className="group relative mt-14 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
+        <div
+          className="flex w-max gap-6 pr-6 group-hover:[animation-play-state:paused]"
+          style={{ animation: 'marquee 35s linear infinite' }}
+        >
+          {items.map((t, i) => (
+            <div
+              key={`${t.name}-${i}`}
+              className="flex w-[320px] shrink-0 flex-col rounded-3xl border border-slate-brand-900/8 bg-white p-8 shadow-sm sm:w-[380px]"
+            >
+              <span className="font-serif text-6xl leading-none text-sage-300">“</span>
+              <p className="mt-2 flex-1 leading-relaxed text-slate-brand-700">{t.quote}</p>
+              <div className="mt-8 flex items-center gap-3 border-t border-slate-brand-900/5 pt-6">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-slate-brand-700 text-sm font-bold text-white">
+                  {t.name
+                    .split(' ')
+                    .map((n) => n[0])
+                    .join('')}
+                </span>
+                <div>
+                  <p className="font-bold text-slate-brand-900">{t.name}</p>
+                  <p className="text-xs text-slate-brand-500">{t.role}</p>
+                </div>
               </div>
             </div>
-          </Reveal>
-        ))}
+          ))}
+        </div>
       </div>
     </section>
   )
@@ -575,7 +566,7 @@ function LatestPosts() {
 function Faq() {
   const [open, setOpen] = useState(0)
   return (
-    <section className="container-page grid gap-12 py-24 lg:grid-cols-5">
+    <section className="container-page grid gap-12 border-t border-slate-brand-900/5 py-24 lg:grid-cols-5">
       <div className="lg:col-span-2">
         <SectionHeading
           eyebrow="FAQ"
@@ -617,13 +608,13 @@ export default function Home() {
     <>
       <Hero />
       <TechMarquee />
-      <Services />
       <Pricing />
+      <Services />
       <WhyUs />
       <Process />
       <Work />
-      <Testimonials />
       <LatestPosts />
+      <Testimonials />
       <Faq />
       <CTASection />
     </>
