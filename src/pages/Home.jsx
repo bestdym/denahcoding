@@ -19,7 +19,7 @@ function Hero() {
         <div>
           <Reveal>
             <h1 className="text-4xl leading-[1.08] font-extrabold sm:text-5xl lg:text-[4rem]">
-              Bangun <span className="text-sage-500">produk digital</span> untuk bisnis Anda.
+              Dari rancangan <span className="text-sage-500">menjadi solusi.</span>
             </h1>
           </Reveal>
           <Reveal delay={160}>

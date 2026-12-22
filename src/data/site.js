@@ -1,6 +1,6 @@
 export const site = {
   name: 'Denah Coding',
-  tagline: 'Merancang produk digital yang bekerja nyata.',
+  tagline: 'Dari rancangan menjadi solusi.',
   email: 'hello@denahcoding.com',
   phone: '+62 812-0000-0000',
   whatsapp: 'https://wa.me/6281200000000',
