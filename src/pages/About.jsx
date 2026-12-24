@@ -1,5 +1,4 @@
 import CTASection from '../components/CTASection.jsx'
-import { LogoMark } from '../components/Logo.jsx'
 import PageHeader from '../components/PageHeader.jsx'
 import Reveal from '../components/Reveal.jsx'
 import SectionHeading from '../components/SectionHeading.jsx'
@@ -28,55 +27,47 @@ export default function About() {
   return (
     <>
       <PageHeader
-        eyebrow="Tentang kami"
-        title="Kami adalah arsitek bagi produk digital Anda."
-        text="Denah Coding lahir dari ide sederhana: software sebaiknya direncanakan seperti bangunan, lengkap dengan denah yang jelas sebelum satu bata pun dipasang."
+        title="Kami menggambar denahnya sebelum menulis kode."
+        text="Orang membangun rumah pakai denah. Menurut kami, website dan aplikasi juga perlu diperlakukan begitu."
       />
 
-      <section className="container-page grid items-center gap-16 py-24 lg:grid-cols-2">
-        <Reveal className="relative mx-auto aspect-square w-full max-w-md rounded-[2.5rem] bg-sage-50 p-16">
-          <div className="grid-bg absolute inset-0 rounded-[2.5rem]" />
-          <LogoMark className="relative h-full w-full" />
+      <section className="container-page grid gap-8 py-20 lg:grid-cols-[1fr_1.5fr] lg:gap-20">
+        <SectionHeading title="Awal ceritanya" />
+        <Reveal className="space-y-4 text-lg leading-relaxed text-ink-500">
+          <p>
+            Kami berawal dari sekelompok developer dan desainer yang sering melihat proyek gagal karena perencanaan
+            yang kurang matang: scope tidak jelas, desain tidak sinkron, dan kode sulit dirawat.
+          </p>
+          <p>
+            Kini kami membantu startup, UMKM, dan perusahaan merencanakan, mendesain, membangun, serta merawat
+            website dan aplikasi mobile. Logo kami merepresentasikan hal itu: bentuk terbuka adalah denahnya, dan
+            lingkaran penuh adalah produk jadi yang kami serahkan.
+          </p>
+          <p>
+            Di luar proyek klien, kami juga menulis blog belajar berisi tutorial coding dan pengalaman nyata di
+            lapangan karena ilmu yang baik layak dibagikan.
+          </p>
         </Reveal>
-        <div>
-          <SectionHeading eyebrow="Cerita kami" title="Rancang. Bangun. Bagikan." />
-          <Reveal className="mt-6 space-y-4 text-lg leading-relaxed text-slate-brand-500">
-            <p>
-              Kami berawal dari sekelompok developer dan desainer yang sering melihat proyek gagal karena perencanaan
-              yang kurang matang: scope tidak jelas, desain tidak sinkron, dan kode sulit dirawat.
-            </p>
-            <p>
-              Kini kami membantu startup, UMKM, dan perusahaan merencanakan, mendesain, membangun, serta merawat
-              website dan aplikasi mobile. Logo kami merepresentasikan hal itu: bentuk terbuka adalah denahnya, dan
-              lingkaran penuh adalah produk jadi yang kami serahkan.
-            </p>
-            <p>
-              Di luar proyek klien, kami juga menulis blog belajar berisi tutorial coding dan pengalaman nyata di
-              lapangan karena ilmu yang baik layak dibagikan.
-            </p>
-          </Reveal>
-        </div>
       </section>
 
-      <section className="bg-slate-brand-900 py-20">
+      <section className="bg-brand-900 py-16">
         <div className="container-page grid grid-cols-2 gap-8 md:grid-cols-4">
           {stats.map((s, i) => (
             <Reveal key={s.label} delay={i * 80} className="text-center">
-              <p className="text-4xl font-extrabold text-white sm:text-5xl">{s.value}</p>
-              <p className="mt-2 text-sm text-white/60">{s.label}</p>
+              <p className="text-4xl font-bold text-white sm:text-5xl">{s.value}</p>
+              <p className="mt-2 text-sm text-white/75">{s.label}</p>
             </Reveal>
           ))}
         </div>
       </section>
 
       <section className="container-page py-24">
-        <SectionHeading align="center" eyebrow="Nilai kami" title="Yang menggerakkan kami" />
+        <SectionHeading title="Cara kami bekerja" />
         <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {values.map((v, i) => (
-            <Reveal key={v.title} delay={i * 80} className="rounded-3xl border border-slate-brand-900/8 p-8">
-              <span className="text-4xl font-extrabold text-sage-200">0{i + 1}</span>
-              <h3 className="mt-4 text-xl font-bold">{v.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-slate-brand-500">{v.text}</p>
+            <Reveal key={v.title} delay={i * 80} className="rounded-2xl border border-ink-900/8 p-8">
+              <h3 className="text-xl font-bold">{v.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-ink-500">{v.text}</p>
             </Reveal>
           ))}
         </div>

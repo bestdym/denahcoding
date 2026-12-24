@@ -23,14 +23,13 @@ export default function Contact() {
   }
 
   const input =
-    'w-full rounded-xl border border-slate-brand-900/10 bg-white px-4 py-3 text-slate-brand-900 outline-none transition placeholder:text-slate-brand-300 focus:border-sage-500 focus:ring-4 focus:ring-sage-500/10'
+    'w-full rounded-xl border border-ink-900/10 bg-white px-4 py-3 text-ink-900 outline-none transition placeholder:text-ink-300 focus:border-brand-500 focus:ring-4 focus:ring-brand-500/10'
 
   return (
     <>
       <PageHeader
-        eyebrow="Kontak"
-        title="Mari bangun sesuatu yang hebat bersama."
-        text="Ceritakan proyek Anda dan kami akan membalas dalam 1 hari kerja dengan langkah selanjutnya."
+        title="Ceritakan proyek Anda."
+        text="Tidak perlu rapi atau lengkap. Kami balas dalam 1 hari kerja."
       />
       <section className="container-page grid gap-12 py-20 lg:grid-cols-5">
         <Reveal className="space-y-6 lg:col-span-2">
@@ -41,22 +40,22 @@ export default function Contact() {
             { icon: 'clock', label: 'Jam kerja', value: 'Senin sampai Jumat, 09:00 sampai 18:00 WIB' },
           ].map((c) => (
             <div key={c.label} className="flex items-start gap-4">
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-sage-50 text-sage-600">
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-brand-50 text-brand-600">
                 <Icon name={c.icon} className="h-5 w-5" />
               </span>
               <div>
-                <p className="text-sm text-slate-brand-500">{c.label}</p>
+                <p className="text-sm text-ink-500">{c.label}</p>
                 {c.href ? (
-                  <a href={c.href} className="font-semibold text-slate-brand-900 hover:text-sage-600">
+                  <a href={c.href} className="font-semibold text-ink-900 hover:text-brand-600">
                     {c.value}
                   </a>
                 ) : (
-                  <p className="font-semibold text-slate-brand-900">{c.value}</p>
+                  <p className="font-semibold text-ink-900">{c.value}</p>
                 )}
               </div>
             </div>
           ))}
-          <div className="rounded-3xl bg-slate-brand-900 p-8 text-white">
+          <div className="rounded-2xl bg-brand-900 p-8 text-white">
             <h3 className="text-xl font-bold text-white">Lebih suka ngobrol cepat?</h3>
             <p className="mt-2 text-sm text-white/70">Kirim pesan lewat WhatsApp untuk respon lebih cepat.</p>
             <Button href={site.whatsapp} variant="primary" arrow className="mt-6">
@@ -68,15 +67,15 @@ export default function Contact() {
         <Reveal delay={100} className="lg:col-span-3">
           <form
             onSubmit={submit}
-            className="space-y-5 rounded-3xl border border-slate-brand-900/8 bg-white p-8 shadow-xl shadow-slate-brand-900/5 sm:p-10"
+            className="space-y-5 rounded-2xl border border-ink-900/8 bg-white p-8 sm:p-10"
           >
             <div className="grid gap-5 sm:grid-cols-2">
               <label className="block">
-                <span className="mb-2 block text-sm font-semibold text-slate-brand-900">Nama *</span>
+                <span className="mb-2 block text-sm font-semibold text-ink-900">Nama *</span>
                 <input required value={form.name} onChange={update('name')} className={input} placeholder="Budi Santoso" />
               </label>
               <label className="block">
-                <span className="mb-2 block text-sm font-semibold text-slate-brand-900">Email *</span>
+                <span className="mb-2 block text-sm font-semibold text-ink-900">Email *</span>
                 <input
                   required
                   type="email"
@@ -88,11 +87,11 @@ export default function Contact() {
               </label>
             </div>
             <label className="block">
-              <span className="mb-2 block text-sm font-semibold text-slate-brand-900">Perusahaan / Usaha</span>
+              <span className="mb-2 block text-sm font-semibold text-ink-900">Perusahaan / Usaha</span>
               <input value={form.company} onChange={update('company')} className={input} placeholder="Nama perusahaan" />
             </label>
             <div>
-              <span className="mb-2 block text-sm font-semibold text-slate-brand-900">Saya tertarik dengan</span>
+              <span className="mb-2 block text-sm font-semibold text-ink-900">Saya tertarik dengan</span>
               <div className="flex flex-wrap gap-2">
                 {services.map((s) => (
                   <button
@@ -101,8 +100,8 @@ export default function Contact() {
                     onClick={() => setForm({ ...form, service: s.title })}
                     className={`rounded-full px-4 py-2 text-sm font-medium transition ${
                       form.service === s.title
-                        ? 'bg-sage-500 text-white'
-                        : 'border border-slate-brand-900/10 text-slate-brand-700 hover:border-sage-400'
+                        ? 'bg-brand-500 text-white'
+                        : 'border border-ink-900/10 text-ink-700 hover:border-brand-400'
                     }`}
                   >
                     {s.title}
@@ -111,7 +110,7 @@ export default function Contact() {
               </div>
             </div>
             <label className="block">
-              <span className="mb-2 block text-sm font-semibold text-slate-brand-900">Detail proyek *</span>
+              <span className="mb-2 block text-sm font-semibold text-ink-900">Detail proyek *</span>
               <textarea
                 required
                 rows={5}
@@ -125,7 +124,7 @@ export default function Contact() {
               Kirim pesan
             </Button>
             {sent && (
-              <p className="text-sm text-sage-600">
+              <p className="text-sm text-brand-600">
                 Terima kasih! Aplikasi email Anda akan terbuka. Jika tidak, kirim email ke {site.email}.
               </p>
             )}

@@ -2,15 +2,15 @@ import { Link } from 'react-router'
 import Icon from './Icon.jsx'
 
 const variants = {
-  primary: 'bg-sage-500 text-white hover:bg-sage-600 shadow-lg shadow-sage-500/25',
-  dark: 'bg-slate-brand-900 text-white hover:bg-slate-brand-800',
-  outline: 'border border-slate-brand-900/15 text-slate-brand-900 hover:border-sage-500 hover:text-sage-600',
-  light: 'bg-white text-slate-brand-900 hover:bg-sage-50',
-  ghostLight: 'border border-white/20 text-white hover:bg-white/10',
+  primary: 'bg-brand-500 text-white hover:bg-brand-600',
+  dark: 'bg-ink-900 text-white hover:bg-ink-800',
+  outline: 'border border-ink-900/15 text-ink-900 hover:border-brand-500 hover:text-brand-600',
+  light: 'bg-white text-ink-900 hover:bg-brand-50',
+  ghostLight: 'border border-white/40 text-white hover:bg-white/10',
 }
 
 export default function Button({ to, href, variant = 'primary', arrow = false, className = '', children, ...props }) {
-  const cls = `group inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-all duration-200 ${variants[variant]} ${className}`
+  const cls = `group inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 text-sm font-semibold transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500 ${variants[variant]} ${className}`
   const content = (
     <>
       {children}

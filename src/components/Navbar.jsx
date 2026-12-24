@@ -21,68 +21,65 @@ export default function Navbar() {
   useEffect(() => closeMenu(), [pathname, closeMenu])
 
   const linkCls = ({ isActive }) =>
-    `relative py-1 text-sm font-medium transition-colors hover:text-sage-600 after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:rounded-full after:bg-sage-500 after:transition-transform ${
-      isActive ? 'text-sage-600 after:scale-x-100' : 'text-slate-brand-700 after:scale-x-0'
+    `relative py-1 text-sm font-medium transition-colors hover:text-brand-600 after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:rounded-full after:bg-brand-500 after:transition-transform ${
+      isActive ? 'text-brand-600 after:scale-x-100' : 'text-ink-700 after:scale-x-0'
     }`
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 px-4 pt-4 sm:px-6">
+    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-4">
       <div
-        className={`mx-auto max-w-6xl border border-white/80 backdrop-blur-xl transition-all duration-300 ${
+        className={`mx-auto max-w-6xl border border-ink-900/10 bg-white transition-shadow duration-300 ${
           menuOpen ? 'rounded-3xl' : 'rounded-full'
-        } ${
-          scrolled || menuOpen
-            ? 'bg-white/85 shadow-xl shadow-slate-brand-900/10'
-            : 'bg-white/60 shadow-lg shadow-slate-brand-900/5'
-        }`}
+        } ${scrolled || menuOpen ? 'shadow-lg shadow-ink-900/10' : ''}`}
       >
-      <nav className="flex h-16 items-center justify-between pr-2.5 pl-6 sm:pl-7">
-        <Link to="/" aria-label="Beranda Denah Coding">
-          <Logo />
-        </Link>
+        <nav className="flex h-16 items-center justify-between pr-3 pl-5 sm:pl-7">
+          <Link to="/" aria-label="Beranda Denah Coding">
+            <Logo />
+          </Link>
 
-        <div className="hidden items-center gap-9 md:flex">
-          {navLinks.map((l) => (
-            <NavLink key={l.to} to={l.to} className={linkCls}>
-              {l.label}
-            </NavLink>
-          ))}
-        </div>
+          <div className="hidden items-center gap-6 lg:flex xl:gap-9">
+            {navLinks.map((l) => (
+              <NavLink key={l.to} to={l.to} end={l.to === '/'} className={linkCls}>
+                {l.label}
+              </NavLink>
+            ))}
+          </div>
 
-        <div className="hidden md:block">
-          <Button to="/contact" variant="dark" arrow className="py-3!">
-            Diskusi yuk
-          </Button>
-        </div>
+          <div className="hidden lg:block">
+            <Button to="/contact" className="rounded-full! py-2.5!">
+              Mulai proyek
+            </Button>
+          </div>
 
-        <button
-          onClick={toggleMenu}
-          className="mr-1.5 rounded-full p-2 text-slate-brand-900 md:hidden"
-          aria-label="Buka menu"
-          aria-expanded={menuOpen}
-        >
-          <Icon name={menuOpen ? 'close' : 'menu'} />
-        </button>
-      </nav>
+          <button
+            onClick={toggleMenu}
+            className="rounded-full p-2 text-ink-900 lg:hidden"
+            aria-label={menuOpen ? 'Tutup menu' : 'Buka menu'}
+            aria-expanded={menuOpen}
+          >
+            <Icon name={menuOpen ? 'close' : 'menu'} />
+          </button>
+        </nav>
 
-      {menuOpen && (
-        <div className="flex flex-col gap-1 px-4 pb-5 md:hidden">
-          {navLinks.map((l) => (
-            <NavLink
-              key={l.to}
-              to={l.to}
-              className={({ isActive }) =>
-                `rounded-xl px-4 py-3 text-base font-medium ${isActive ? 'bg-sage-50 text-sage-600' : 'text-slate-brand-800'}`
-              }
-            >
-              {l.label}
-            </NavLink>
-          ))}
-          <Button to="/contact" variant="primary" arrow className="mt-3">
-            Diskusi yuk
-          </Button>
-        </div>
-      )}
+        {menuOpen && (
+          <div className="flex flex-col gap-1 px-4 pb-4 lg:hidden">
+            {navLinks.map((l) => (
+              <NavLink
+                key={l.to}
+                to={l.to}
+                end={l.to === '/'}
+                className={({ isActive }) =>
+                  `rounded-xl px-4 py-3 text-base font-medium ${isActive ? 'bg-brand-50 text-brand-600' : 'text-ink-800'}`
+                }
+              >
+                {l.label}
+              </NavLink>
+            ))}
+            <Button to="/contact" className="mt-3 rounded-full!">
+              Mulai proyek
+            </Button>
+          </div>
+        )}
       </div>
     </header>
   )

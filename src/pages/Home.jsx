@@ -1,158 +1,59 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
+import { Link } from 'react-router'
+import BlueprintSlider from '../components/BlueprintSlider.jsx'
 import Button from '../components/Button.jsx'
-import { PostCard, ProjectCard, ServiceCard } from '../components/Cards.jsx'
+import { PostCard, ProjectCard } from '../components/Cards.jsx'
 import CTASection from '../components/CTASection.jsx'
+import FloorPlan from '../components/FloorPlan.jsx'
 import Icon from '../components/Icon.jsx'
-import { LogoMark } from '../components/Logo.jsx'
+import ProcessSteps from '../components/ProcessSteps.jsx'
 import Reveal from '../components/Reveal.jsx'
 import SectionHeading from '../components/SectionHeading.jsx'
+import ServiceArt from '../components/ServiceArt.jsx'
 import { posts } from '../lib/posts.js'
 import { projects } from '../data/projects.js'
 import { services } from '../data/services.js'
-import { faqs, pricing, process, reasons, site, stats, techStack, testimonials } from '../data/site.js'
+import { faqs, pricing, reasons, stats, techStack, testimonials, waLink } from '../data/site.js'
 
 function Hero() {
   return (
-    <section className="relative overflow-hidden pt-32 pb-20 lg:pt-40 lg:pb-28">
-      <div className="grid-bg absolute inset-0 [mask-image:radial-gradient(ellipse_at_top,black_30%,transparent_75%)]" />
-      <div className="container-page relative grid items-center gap-16 lg:grid-cols-2">
-        <div>
-          <Reveal>
-            <h1 className="text-4xl leading-[1.08] font-extrabold sm:text-5xl lg:text-[4rem]">
-              Dari rancangan <span className="text-sage-500">menjadi solusi.</span>
-            </h1>
-          </Reveal>
-          <Reveal delay={160}>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-slate-brand-500">
-              Denah Coding membantu bisnis Anda tumbuh lewat website &amp; aplikasi mobile. Dari rancangan UI/UX,
-              pengembangan, hingga perawatan setelah rilis, semua kami tangani dengan proses yang transparan.
-            </p>
-            <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-medium text-slate-brand-700">
-              {['Gratis konsultasi', 'Revisi desain', 'Garansi maintenance'].map((item) => (
-                <span key={item} className="inline-flex items-center gap-1.5">
-                  <Icon name="check" className="h-4 w-4 text-sage-500" />
-                  {item}
-                </span>
-              ))}
-            </div>
-          </Reveal>
-          <Reveal delay={240} className="mt-8 flex flex-wrap gap-3">
-            <Button
-              href={`${site.whatsapp}?text=${encodeURIComponent('Halo Denah Coding, saya ingin konsultasi gratis.')}`}
-              arrow
-            >
-              Konsultasi Gratis
-            </Button>
-            <Button to="/work" variant="outline">
-              Lihat Portofolio
-            </Button>
-          </Reveal>
-          <Reveal delay={320} className="mt-12 flex items-center gap-4">
-            <div className="flex -space-x-3">
-              {['RK', 'AP', 'SW', 'DN'].map((i, idx) => (
-                <span
-                  key={i}
-                  className={`flex h-10 w-10 items-center justify-center rounded-full border-2 border-white text-xs font-bold text-white ${
-                    idx % 2 ? 'bg-slate-brand-700' : 'bg-sage-500'
-                  }`}
-                >
-                  {i}
-                </span>
-              ))}
-            </div>
-            <p className="text-sm text-slate-brand-500">
-              <span className="font-bold text-slate-brand-900">30+ klien</span> mempercayakan produknya kepada kami
-            </p>
-          </Reveal>
-        </div>
-
-        {/* Visual */}
-        <Reveal delay={200} className="relative mx-auto aspect-square w-full max-w-lg">
-          <div className="absolute inset-8 rounded-full bg-sage-100/70 blur-3xl" />
-          <LogoMark className="relative h-full w-full p-14 drop-shadow-2xl" />
-
-          <div className="animate-float absolute top-6 -left-2 w-56 rounded-2xl border border-slate-brand-900/5 bg-slate-brand-900 p-4 shadow-2xl sm:-left-8">
-            <div className="flex gap-1.5">
-              <span className="h-2 w-2 rounded-full bg-red-400" />
-              <span className="h-2 w-2 rounded-full bg-amber-400" />
-              <span className="h-2 w-2 rounded-full bg-sage-400" />
-            </div>
-            <pre className="mt-3 font-mono text-[11px] leading-relaxed text-white/80">
-              <span className="text-sage-300">const</span> plan = <span className="text-amber-300">blueprint</span>
-              {'({\n'}  idea, users,{'\n'}  <span className="text-sage-300">goal</span>:{' '}
-              <span className="text-amber-200">'growth'</span>
-              {'\n})'}
-            </pre>
-          </div>
-
-          <div
-            className="animate-float absolute right-0 bottom-10 flex items-center gap-3 rounded-2xl border border-slate-brand-900/5 bg-white p-4 shadow-2xl sm:-right-6"
-            style={{ animationDelay: '1.5s' }}
-          >
-            <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-sage-500 text-white">
-              <Icon name="check" className="h-5 w-5" />
-            </span>
-            <div>
-              <p className="text-sm font-bold text-slate-brand-900">Berhasil dirilis ke produksi</p>
-              <p className="text-xs text-slate-brand-500">Skor Lighthouse 98</p>
-            </div>
-          </div>
-
-          <div
-            className="animate-float absolute bottom-0 left-6 rounded-2xl border border-slate-brand-900/5 bg-white px-4 py-3 shadow-xl"
-            style={{ animationDelay: '3s' }}
-          >
-            <p className="text-xs text-slate-brand-500">UI/UX</p>
-            <div className="mt-1 flex gap-1">
-              {['bg-sage-500', 'bg-slate-brand-700', 'bg-sage-200', 'bg-slate-brand-100'].map((c) => (
-                <span key={c} className={`h-5 w-5 rounded-md ${c}`} />
-              ))}
-            </div>
-          </div>
-        </Reveal>
+    <section className="relative pt-32 pb-20 lg:pt-40">
+      {/* Latar hijau berhenti di tengah slider, jadi slidernya menumpang di dua warna */}
+      <div className="absolute inset-x-0 top-0 bottom-[280px] overflow-hidden bg-brand-800 sm:bottom-[340px]">
+        <FloorPlan className="absolute inset-0 h-full w-full" />
       </div>
-    </section>
-  )
-}
-
-function TechMarquee() {
-  const items = [...techStack, ...techStack]
-  return (
-    <section className="border-y border-slate-brand-900/5 bg-white py-8">
-      <div className="container-page flex flex-col items-center gap-6 md:flex-row">
-        <p className="shrink-0 text-xs font-semibold tracking-[0.2em] text-slate-brand-500 uppercase">
-          Teknologi yang kami gunakan
-        </p>
-        <div className="relative w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
-          <div className="animate-marquee flex w-max gap-12">
-            {items.map((t, i) => (
-              <span key={i} className="text-lg font-bold whitespace-nowrap text-slate-brand-300">
-                {t}
-              </span>
-            ))}
+      <div className="container-page relative">
+        <div className="grid gap-x-12 gap-y-8 lg:grid-cols-[1.6fr_1fr] lg:items-end">
+          <h1 className="text-[2.6rem] leading-[1.28] font-bold tracking-[-0.035em] text-white sm:text-6xl sm:leading-[1.25] lg:text-7xl lg:leading-[1.28]">
+            Website yang <br />
+            <span className="word-plan">
+              dirancang
+              <i />
+              <i />
+              <i />
+              <i />
+            </span>{' '}
+            dulu, <br />
+            baru <span className="word-built">dibangun.</span>
+          </h1>
+          <div>
+            <p className="max-w-lg text-lg leading-relaxed text-white/85">
+              Kami membuat website dan aplikasi untuk usaha Anda. Rancangannya Anda lihat dan setujui dulu, setelah itu
+              baru kami mulai coding.
+            </p>
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              <Button href={waLink('Halo Denah Coding, saya ingin konsultasi gratis.')} variant="light">
+                Konsultasi gratis
+              </Button>
+              <Button to="/#paket" variant="ghostLight">
+                Harga mulai {pricing[0].price}
+              </Button>
+            </div>
           </div>
         </div>
-      </div>
-    </section>
-  )
-}
-
-function Services() {
-  return (
-    <section className="container-page py-24">
-      <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-        <SectionHeading
-          eyebrow="Layanan kami"
-          title="Layanan lengkap, dari sketsa awal hingga perawatan jangka panjang."
-        />
-        <Button to="/services" variant="outline" arrow className="shrink-0">
-          Semua layanan
-        </Button>
-      </div>
-      <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-        {services.map((s, i) => (
-          <ServiceCard key={s.slug} service={s} index={i} />
-        ))}
+        <div className="mt-12 lg:mt-16">
+          <BlueprintSlider />
+        </div>
       </div>
     </section>
   )
@@ -160,101 +61,123 @@ function Services() {
 
 function Pricing() {
   return (
-    <section id="paket" className="scroll-mt-24 bg-sage-50/60 py-24">
+    <section id="paket" className="scroll-mt-16 border-t border-ink-100 bg-ink-50 py-20 lg:py-24">
       <div className="container-page">
         <SectionHeading
-          align="center"
-          eyebrow="Paket & Harga"
-          title="Pilih paket sesuai kebutuhan bisnis Anda"
-          text="Harga transparan tanpa biaya tersembunyi. Bisa disesuaikan kembali saat sesi konsultasi gratis."
+          title="Harganya jelas sejak awal"
+          text="Pilih yang paling mendekati kebutuhan Anda. Isinya masih bisa disesuaikan saat konsultasi."
         />
-
-        <div className="mt-14 grid gap-6 lg:grid-cols-3 lg:items-stretch">
-          {pricing.map((pkg, i) => {
-            const waText = encodeURIComponent(`Halo Denah Coding, saya tertarik dengan Paket ${pkg.name}.`)
+        <div className="mt-12 grid gap-5 lg:grid-cols-3">
+          {pricing.map((pkg) => {
+            const f = pkg.featured
             return (
-              <Reveal
+              <div
                 key={pkg.name}
-                delay={i * 90}
-                className={`relative flex flex-col rounded-3xl border p-8 transition-all duration-300 hover:-translate-y-1 ${
-                  pkg.featured
-                    ? 'border-sage-500 bg-slate-brand-900 text-white shadow-2xl shadow-slate-brand-900/20'
-                    : 'border-slate-brand-900/8 bg-white text-slate-brand-900 hover:border-sage-300 hover:shadow-xl hover:shadow-sage-500/10'
+                className={`flex flex-col rounded-2xl p-7 sm:p-8 ${
+                  f ? 'bg-brand-800 text-white' : 'border border-ink-900/10 bg-white text-ink-900'
                 }`}
               >
                 <div className="flex items-center justify-between gap-3">
-                  <h3 className={`text-xl font-bold ${pkg.featured ? 'text-white' : 'text-slate-brand-900'}`}>
-                    {pkg.name}
-                  </h3>
-                  <span
-                    className={`rounded-full px-3 py-1 text-xs font-semibold ${
-                      pkg.featured ? 'bg-sage-500 text-white' : 'bg-sage-50 text-sage-600'
-                    }`}
-                  >
-                    {pkg.badge}
-                  </span>
+                  <h3 className={`text-xl font-bold ${f ? 'text-white' : ''}`}>{pkg.name}</h3>
+                  {f && (
+                    <span className="rounded-md bg-sun px-2.5 py-1 text-xs font-semibold text-ink-900">{pkg.badge}</span>
+                  )}
                 </div>
-
-                <p className={`mt-3 text-sm leading-relaxed ${pkg.featured ? 'text-white/70' : 'text-slate-brand-500'}`}>
+                <p className={`mt-2 text-sm leading-relaxed ${f ? 'text-white/75' : 'text-ink-500'}`}>
                   {pkg.description}
                 </p>
-
-                <div className={`mt-6 border-b pb-6 ${pkg.featured ? 'border-white/10' : 'border-slate-brand-900/8'}`}>
-                  {pkg.originalPrice ? (
-                    <p
-                      className={`text-sm font-medium line-through ${
-                        pkg.featured ? 'text-white/45' : 'text-slate-brand-400'
-                      }`}
-                    >
-                      {pkg.originalPrice}
-                    </p>
-                  ) : (
-                    <p className={`text-sm font-medium ${pkg.featured ? 'text-white/60' : 'text-slate-brand-500'}`}>
-                      Estimasi fleksibel
-                    </p>
-                  )}
-                  <p className={`mt-1 text-3xl font-extrabold sm:text-4xl ${pkg.featured ? 'text-white' : 'text-slate-brand-900'}`}>
-                    {pkg.price}
-                  </p>
-                  <p className={`mt-2 text-xs ${pkg.featured ? 'text-sage-300' : 'text-sage-600'}`}>{pkg.note}</p>
-                </div>
-
-                <ul className="mt-6 flex-1 space-y-3">
+                <p className={`mt-6 min-h-5 text-sm line-through ${f ? 'text-white/70' : 'text-ink-500'}`}>
+                  {pkg.originalPrice}
+                </p>
+                <p className="mt-1 text-4xl font-bold tracking-tight">{pkg.price}</p>
+                <p className={`mt-2 text-sm ${f ? 'text-white/75' : 'text-ink-500'}`}>{pkg.note}</p>
+                <ul className={`mt-7 flex-1 space-y-3 border-t pt-7 ${f ? 'border-white/15' : 'border-ink-900/10'}`}>
                   {pkg.features.map((feat) => (
-                    <li
-                      key={feat}
-                      className={`flex items-start gap-3 text-sm ${
-                        pkg.featured ? 'text-white/85' : 'text-slate-brand-700'
-                      }`}
-                    >
-                      <span
-                        className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full ${
-                          pkg.featured ? 'bg-sage-500 text-white' : 'bg-sage-100 text-sage-600'
-                        }`}
-                      >
-                        <Icon name="check" className="h-3.5 w-3.5" />
-                      </span>
+                    <li key={feat} className="flex items-start gap-3 text-sm leading-relaxed">
+                      <Icon name="check" className={`mt-0.5 h-4 w-4 shrink-0 ${f ? 'text-sun' : 'text-brand-500'}`} />
                       {feat}
                     </li>
                   ))}
                 </ul>
-
                 <Button
-                  href={`${site.whatsapp}?text=${waText}`}
-                  variant={pkg.featured ? 'primary' : 'dark'}
-                  arrow
+                  href={waLink(`Halo Denah Coding, saya tertarik dengan Paket ${pkg.name}.`)}
+                  variant={f ? 'light' : 'outline'}
                   className="mt-8 w-full"
                 >
                   {pkg.cta}
                 </Button>
-              </Reveal>
+              </div>
             )
           })}
         </div>
-
-        <p className="mt-8 text-center text-xs text-slate-brand-500">
-          *Biaya perpanjangan domain &amp; hosting disesuaikan dengan provider pilihan Anda.
+        <p className="mt-6 text-sm text-ink-500">
+          *Biaya perpanjangan domain dan hosting mengikuti provider yang Anda pilih.
         </p>
+      </div>
+    </section>
+  )
+}
+
+function Services() {
+  return (
+    <section className="container-page py-20 lg:py-24">
+      <SectionHeading
+        title="Yang bisa kami kerjakan"
+        text="Ambil satu layanan saja, atau serahkan semuanya dari desain sampai perawatan."
+      />
+      <ul className="mt-12 space-y-16 lg:mt-16 lg:space-y-24">
+        {services.map((s, i) => (
+          <li key={s.slug}>
+            <Link
+              to={`/services/${s.slug}`}
+              className="group grid items-center gap-x-16 gap-y-6 rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-brand-500 md:grid-cols-2 lg:grid-cols-12 lg:gap-x-0"
+            >
+              {/* Baris genap: gambar pindah ke kanan. Di HP gambar selalu di atas. */}
+              <Reveal className={`lg:col-span-7 ${i % 2 ? 'md:order-2 lg:col-start-6' : ''}`}>
+                <ServiceArt slug={s.slug} className="rounded-2xl" />
+              </Reveal>
+              <div className={i % 2 ? 'md:order-1 lg:col-span-4 lg:col-start-1 lg:row-start-1' : 'lg:col-span-4 lg:col-start-9'}>
+                <h3 className="text-2xl font-bold transition-colors group-hover:text-brand-600 sm:text-3xl">{s.title}</h3>
+                <p className="mt-3 text-lg leading-relaxed text-ink-500">{s.short}</p>
+                <ul className="mt-5 space-y-2.5">
+                  {s.features.slice(0, 3).map((f) => (
+                    <li key={f} className="flex items-start gap-3 text-ink-800">
+                      <Icon name="check" className="mt-1 h-4 w-4 shrink-0 text-brand-500" />
+                      {f}
+                    </li>
+                  ))}
+                </ul>
+                <span className="mt-6 inline-flex items-center gap-2 font-semibold text-brand-600">
+                  Lihat detail
+                  <Icon name="arrow" className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                </span>
+              </div>
+            </Link>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-16 border-t border-ink-900/15 pt-6 text-sm leading-relaxed text-ink-500">
+        Teknologi yang kami pakai: {techStack.join(', ')}.
+      </p>
+    </section>
+  )
+}
+
+function Work() {
+  return (
+    <section className="border-t border-ink-100 py-20 lg:py-24">
+      <div className="container-page">
+        <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
+          <SectionHeading title="Beberapa proyek kami" />
+          <Button to="/work" variant="outline" className="shrink-0 self-start sm:self-auto">
+            Semua proyek
+          </Button>
+        </div>
+        <div className="mt-10 grid gap-x-6 gap-y-12 md:grid-cols-2">
+          {projects.slice(0, 4).map((p) => (
+            <ProjectCard key={p.slug} project={p} />
+          ))}
+        </div>
       </div>
     </section>
   )
@@ -262,277 +185,42 @@ function Pricing() {
 
 function WhyUs() {
   return (
-    <section className="relative overflow-hidden bg-slate-brand-900 py-24">
-      <div className="grid-bg-dark absolute inset-0" />
-      <div className="absolute -right-40 -bottom-40 h-[28rem] w-[28rem] rounded-full border-[80px] border-sage-500/20" />
-      <div className="container-page relative grid gap-16 lg:grid-cols-2">
-        <div>
-          <SectionHeading
-            light
-            eyebrow="Mengapa Denah Coding"
-            title="Setiap produk hebat dimulai dari rencana yang matang."
-            text="Layaknya seorang arsitek, kami tidak pernah mulai membangun tanpa denah yang jelas. Itulah cara kami bekerja tepat waktu, tepat biaya, dan tepat sasaran."
-          />
-          <div className="mt-12 grid grid-cols-2 gap-6">
-            {stats.map((s, i) => (
-              <Reveal key={s.label} delay={i * 80} className="rounded-2xl border border-white/10 bg-white/5 p-6">
-                <p className="text-3xl font-extrabold text-white sm:text-4xl">{s.value}</p>
-                <p className="mt-1 text-sm text-white/60">{s.label}</p>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-        <div className="space-y-4">
-          {reasons.map((r, i) => (
-            <Reveal
-              key={r.title}
-              delay={i * 80}
-              className="flex gap-5 rounded-2xl border border-white/10 bg-white/[0.03] p-6 transition hover:bg-white/[0.06]"
-            >
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-sage-500 text-white">
-                <Icon name="check" className="h-5 w-5" />
-              </span>
-              <div>
-                <h3 className="text-lg font-bold text-white">{r.title}</h3>
-                <p className="mt-1 text-sm leading-relaxed text-white/60">{r.text}</p>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-      </div>
-    </section>
-  )
-}
-
-const nodePositions = [
-  'left-1/2 top-[12%] -translate-x-1/2 -translate-y-1/2',
-  'left-[86.1%] top-[38.3%] -translate-x-1/2 -translate-y-1/2',
-  'left-[72.3%] top-[80.7%] -translate-x-1/2 -translate-y-1/2',
-  'left-[27.7%] top-[80.7%] -translate-x-1/2 -translate-y-1/2',
-  'left-[13.9%] top-[38.3%] -translate-x-1/2 -translate-y-1/2',
-]
-
-const cycleArcs = [
-  'M 257 59 A 152 152 0 0 1 320 106',
-  'M 352 211 A 152 152 0 0 1 326 285',
-  'M 237 347 A 152 152 0 0 1 163 347',
-  'M 74 285 A 152 152 0 0 1 48 211',
-  'M 80 106 A 152 152 0 0 1 143 59',
-]
-
-function Process() {
-  const [active, setActive] = useState(0)
-
-  useEffect(() => {
-    const id = setTimeout(() => {
-      setActive((prev) => (prev + 1) % process.length)
-    }, 5000)
-    return () => clearTimeout(id)
-  }, [active])
-
-  const current = process[active]
-
-  return (
-    <section className="container-page py-24">
-      <SectionHeading
-        align="center"
-        eyebrow="Cara kerja kami"
-        title="Proses yang simpel dan transparan"
-        text="Lima fase jelas agar Anda selalu tahu perkembangan proyek Anda."
-      />
-
-      <div className="mt-16 grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
-        {/* Left: Circular Cycle Diagram */}
-        <Reveal className="relative mx-auto aspect-square w-full max-w-[340px] sm:max-w-[440px] lg:col-span-6">
-          {/* Dashed circle path with clockwise arrows */}
-          <svg viewBox="0 0 400 400" className="h-full w-full" aria-hidden="true">
-            <defs>
-              <marker
-                id="cycle-arrow"
-                viewBox="0 0 10 10"
-                refX="6"
-                refY="5"
-                markerWidth="5"
-                markerHeight="5"
-                orient="auto"
-              >
-                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#7a9a84" />
-              </marker>
-            </defs>
-            {/* 5 dashed arcs between the 5 nodes */}
-            {cycleArcs.map((d, i) => (
-              <path
-                key={d}
-                d={d}
-                fill="none"
-                stroke={active === i ? '#5c7865' : '#9aa6ae'}
-                strokeWidth={active === i ? '2' : '1.5'}
-                strokeDasharray="4 4"
-                markerEnd="url(#cycle-arrow)"
-                className="transition-colors duration-500"
-              />
-            ))}
-          </svg>
-
-          {/* Center Logo Ring */}
-          <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-            <div className="flex h-36 w-36 items-center justify-center rounded-full bg-slate-brand-50/90 shadow-inner sm:h-48 sm:w-48">
-              <div className="flex h-24 w-24 items-center justify-center rounded-full bg-white shadow-sm sm:h-32 sm:w-32">
-                <LogoMark className="h-12 w-12 sm:h-16 sm:w-16" />
-              </div>
-            </div>
-          </div>
-
-          {/* Step Node Buttons */}
-          {process.map((p, i) => {
-            const isActive = active === i
-            return (
-              <button
-                key={p.step}
-                type="button"
-                onClick={() => setActive(i)}
-                className={`absolute ${nodePositions[i]} flex min-w-[96px] cursor-pointer flex-col items-center rounded-xl border px-3 py-2 text-center transition-all duration-300 sm:min-w-[126px] sm:px-5 sm:py-3 ${
-                  isActive
-                    ? 'scale-105 border-sage-400 bg-white shadow-lg shadow-sage-500/25 ring-2 ring-sage-200/70'
-                    : 'border-slate-brand-900/10 bg-white/95 shadow-sm hover:border-sage-300'
-                }`}
-              >
-                <span
-                  className={`text-xs font-bold transition-colors sm:text-sm ${
-                    isActive ? 'text-sage-600' : 'text-slate-brand-900'
-                  }`}
-                >
-                  {p.step}
-                </span>
-                <span className="mt-0.5 text-[11px] font-semibold whitespace-nowrap text-slate-brand-800 sm:text-xs">
-                  {p.title}
-                </span>
-              </button>
-            )
-          })}
-        </Reveal>
-
-        {/* Right: Sliding Detail Panel */}
-        <div className="lg:col-span-6">
-          <div
-            key={current.step}
-            className="min-h-[260px]"
-            style={{ animation: 'slideIn 0.45s cubic-bezier(0.22, 1, 0.36, 1)' }}
-          >
-            <span className="inline-flex items-center rounded-full bg-sage-50 px-3 py-1 text-xs font-bold text-sage-600">
-              Fase {current.step}
-            </span>
-            <h3 className="mt-4 text-3xl leading-tight font-bold text-slate-brand-900 sm:text-4xl">
-              {current.title}
-            </h3>
-            <p className="mt-4 max-w-lg text-base leading-relaxed text-slate-brand-500">
-              {current.text}
-            </p>
-
-            {current.activities?.length > 0 && (
-              <div className="mt-8">
-                <p className="text-sm font-bold text-slate-brand-900">Aktivitas Utama</p>
-                <ul className="mt-4 space-y-3">
-                  {current.activities.map((item) => (
-                    <li key={item} className="flex items-center gap-3 text-sm text-slate-brand-600 sm:text-base">
-                      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-slate-brand-700 text-white">
-                        <Icon name="check" className="h-3.5 w-3.5" />
-                      </span>
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-          </div>
-
-          {/* Pagination Dots */}
-          <div className="mt-10 flex items-center gap-2.5">
-            {process.map((p, i) => {
-              const isActive = active === i
-              return (
-                <button
-                  key={p.step}
-                  type="button"
-                  aria-label={`Tampilkan fase ${p.step}: ${p.title}`}
-                  onClick={() => setActive(i)}
-                  className={`relative h-2.5 cursor-pointer overflow-hidden rounded-full transition-all duration-300 ${
-                    isActive
-                      ? 'w-10 bg-sage-200'
-                      : 'w-2.5 bg-sage-200 hover:bg-sage-300'
-                  }`}
-                >
-                  {isActive && (
-                    <span
-                      key={active}
-                      className="absolute inset-0 origin-left rounded-full bg-sage-500"
-                      style={{ animation: 'progressBar 5s linear forwards' }}
-                    />
-                  )}
-                </button>
-              )
-            })}
-          </div>
-        </div>
-      </div>
-    </section>
-  )
-}
-
-function Work() {
-  return (
-    <section className="bg-sage-50/60 py-24">
+    <section className="bg-brand-900 py-20 lg:py-24">
       <div className="container-page">
-        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <SectionHeading eyebrow="Portofolio pilihan" title="Produk yang kami banggakan" />
-          <Button to="/work" variant="outline" arrow className="shrink-0">
-            Semua proyek
-          </Button>
-        </div>
-        <div className="mt-14 grid gap-10 md:grid-cols-2">
-          {projects.slice(0, 4).map((p, i) => (
-            <ProjectCard key={p.slug} project={p} index={i} />
+        <SectionHeading light title="Kenapa kami mulai dari denah" text="Mengubah gambar jauh lebih murah daripada membongkar kode. Karena itu semua keputusan besar kami selesaikan di rancangan." />
+        <div className="mt-12 grid gap-x-16 gap-y-10 sm:grid-cols-2">
+          {reasons.map((r) => (
+            <div key={r.title}>
+              <h3 className="text-lg font-bold text-white">{r.title}</h3>
+              <p className="mt-2 leading-relaxed text-white/75">{r.text}</p>
+            </div>
           ))}
         </div>
+        <dl className="mt-14 grid grid-cols-2 gap-8 border-t border-white/15 pt-10 lg:grid-cols-4">
+          {stats.map((s) => (
+            <div key={s.label} className="flex flex-col-reverse justify-end">
+              <dt className="mt-1 text-sm text-white/75">{s.label}</dt>
+              <dd className="text-3xl font-bold text-white">{s.value}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   )
 }
 
 function Testimonials() {
-  const items = [...testimonials, ...testimonials]
   return (
-    <section className="overflow-hidden py-24">
-      <div className="container-page">
-        <SectionHeading align="center" eyebrow="Testimoni" title="Kata klien kami" />
-      </div>
-      <div className="group relative mt-14 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
-        <div
-          className="flex w-max gap-6 pr-6 group-hover:[animation-play-state:paused]"
-          style={{ animation: 'marquee 35s linear infinite' }}
-        >
-          {items.map((t, i) => (
-            <div
-              key={`${t.name}-${i}`}
-              className="flex w-[320px] shrink-0 flex-col rounded-3xl border border-slate-brand-900/8 bg-white p-8 shadow-sm sm:w-[380px]"
-            >
-              <span className="font-serif text-6xl leading-none text-sage-300">“</span>
-              <p className="mt-2 flex-1 leading-relaxed text-slate-brand-700">{t.quote}</p>
-              <div className="mt-8 flex items-center gap-3 border-t border-slate-brand-900/5 pt-6">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-slate-brand-700 text-sm font-bold text-white">
-                  {t.name
-                    .split(' ')
-                    .map((n) => n[0])
-                    .join('')}
-                </span>
-                <div>
-                  <p className="font-bold text-slate-brand-900">{t.name}</p>
-                  <p className="text-xs text-slate-brand-500">{t.role}</p>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
+    <section className="container-page py-20 lg:py-24">
+      <SectionHeading title="Kata klien" />
+      <div className="mt-10 grid gap-10 md:grid-cols-3">
+        {testimonials.map((t) => (
+          <Reveal key={t.name} className="flex flex-col border-t-2 border-brand-500 pt-6">
+            <blockquote className="flex-1 text-lg leading-relaxed text-ink-800">“{t.quote}”</blockquote>
+            <p className="mt-6 font-semibold text-ink-900">{t.name}</p>
+            <p className="text-sm text-ink-500">{t.role}</p>
+          </Reveal>
+        ))}
       </div>
     </section>
   )
@@ -541,21 +229,17 @@ function Testimonials() {
 function LatestPosts() {
   if (!posts.length) return null
   return (
-    <section className="bg-sage-50/60 py-24">
+    <section className="border-t border-ink-100 py-20 lg:py-24">
       <div className="container-page">
-        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <SectionHeading
-            eyebrow="Belajar bersama kami"
-            title="Tutorial coding & insight gratis"
-            text="Kami membagikan hal yang kami pelajari saat membangun produk nyata: tutorial, praktik terbaik, dan catatan teknis."
-          />
-          <Button to="/blog" variant="outline" arrow className="shrink-0">
-            Kunjungi blog
+        <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
+          <SectionHeading title="Catatan dari meja kerja" text="Tutorial dan tips coding yang kami tulis sambil mengerjakan proyek." />
+          <Button to="/blog" variant="outline" className="shrink-0 self-start sm:self-auto">
+            Semua artikel
           </Button>
         </div>
-        <div className="mt-14 grid gap-6 md:grid-cols-3">
-          {posts.slice(0, 3).map((p, i) => (
-            <PostCard key={p.slug} post={p} index={i} />
+        <div className="mt-10 grid gap-x-6 gap-y-10 md:grid-cols-3">
+          {posts.slice(0, 3).map((p) => (
+            <PostCard key={p.slug} post={p} />
           ))}
         </div>
       </div>
@@ -566,38 +250,36 @@ function LatestPosts() {
 function Faq() {
   const [open, setOpen] = useState(0)
   return (
-    <section className="container-page grid gap-12 border-t border-slate-brand-900/5 py-24 lg:grid-cols-5">
-      <div className="lg:col-span-2">
-        <SectionHeading
-          eyebrow="FAQ"
-          title="Ada pertanyaan? Ini jawabannya."
-          text="Belum menemukan yang Anda cari? Hubungi kami dan kami balas dalam 1 hari kerja."
-        />
-      </div>
-      <div className="divide-y divide-slate-brand-900/8 lg:col-span-3">
-        {faqs.map((f, i) => (
-          <div key={f.q} className="py-5">
-            <button
-              onClick={() => setOpen(open === i ? -1 : i)}
-              className="flex w-full items-center justify-between gap-6 text-left"
-              aria-expanded={open === i}
-            >
-              <span className="text-lg font-semibold text-slate-brand-900">{f.q}</span>
-              <span
-                className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition ${
-                  open === i ? 'rotate-45 border-sage-500 bg-sage-500 text-white' : 'border-slate-brand-900/15'
-                }`}
-              >
-                <Icon name="plus" className="h-4 w-4" />
-              </span>
-            </button>
-            <div
-              className={`grid transition-all duration-300 ${open === i ? 'mt-3 grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}
-            >
-              <p className="overflow-hidden leading-relaxed text-slate-brand-500">{f.a}</p>
-            </div>
-          </div>
-        ))}
+    <section className="border-t border-ink-100 py-20 lg:py-24">
+      <div className="container-page grid gap-10 lg:grid-cols-[1fr_1.5fr] lg:gap-20">
+        <SectionHeading title="Yang sering ditanyakan" text="Pertanyaan Anda belum ada di sini? Tanyakan langsung lewat WhatsApp." />
+        <div className="divide-y divide-ink-900/15 border-y border-ink-900/15">
+          {faqs.map((f, i) => {
+            const isOpen = open === i
+            return (
+              <div key={f.q}>
+                <h3>
+                  <button
+                    type="button"
+                    onClick={() => setOpen(isOpen ? -1 : i)}
+                    aria-expanded={isOpen}
+                    aria-controls={`faq-${i}`}
+                    className="flex w-full cursor-pointer items-center justify-between gap-6 py-5 text-left text-lg font-semibold text-ink-900"
+                  >
+                    {f.q}
+                    <Icon
+                      name="plus"
+                      className={`h-5 w-5 shrink-0 text-brand-600 transition-transform ${isOpen ? 'rotate-45' : ''}`}
+                    />
+                  </button>
+                </h3>
+                <p id={`faq-${i}`} hidden={!isOpen} className="max-w-2xl pb-6 leading-relaxed text-ink-500">
+                  {f.a}
+                </p>
+              </div>
+            )
+          })}
+        </div>
       </div>
     </section>
   )
@@ -607,14 +289,13 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <TechMarquee />
       <Pricing />
       <Services />
-      <WhyUs />
-      <Process />
+      <ProcessSteps />
       <Work />
-      <LatestPosts />
+      <WhyUs />
       <Testimonials />
+      <LatestPosts />
       <Faq />
       <CTASection />
     </>

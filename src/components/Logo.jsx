@@ -29,9 +29,9 @@ export default function Logo({ light = false }) {
     <span className="flex items-center gap-2.5">
       <LogoMark />
       <span
-        className={`text-lg font-extrabold tracking-tight ${light ? 'text-white' : 'text-slate-brand-900'}`}
+        className={`text-lg font-extrabold tracking-tight ${light ? 'text-white' : 'text-[#1f272d]'}`}
       >
-        denah<span className="text-sage-500">coding</span>
+        denah<span className="text-[#5C7865]">coding</span>
       </span>
     </span>
   )

@@ -51,5 +51,7 @@ It appears automatically at `/blog/my-article`. Add `draft: true` to hide it.
 
 ## Brand colors
 
-- Sage green `#5C7865` (`sage-500`)
-- Slate `#3B4852` (`slate-brand-700`)
+- Logo: `#5C7865` dan `#3B4852` (tetap, jangan ikut warna UI)
+- Hijau `#0B8048` (`brand-500`)
+- Tinta `#121A16` (`ink-900`)
+- Aksen kuning `#FFCB3D` (`sun`)

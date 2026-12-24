@@ -1,0 +1,105 @@
+/* Posisi diam */
+.plan-pencil {
+  transform: translate(344px, 264px);
+}
+.paint-cursor {
+  transform: translate(180px, 184px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .talk {
+    transform-box: fill-box;
+    transform-origin: 30% 100%;
+    animation: talk 6s cubic-bezier(0.16, 1, 0.3, 1) 0.3s infinite both;
+  }
+  .talk-2 {
+    transform-origin: 80% 100%;
+    animation-delay: 1.5s;
+  }
+  .talk-dot {
+    animation: talk-dot 1.2s ease-in-out var(--d) infinite;
+  }
+  .talk-check,
+  .plan-line {
+    stroke-dasharray: 1;
+    animation: draw 0.6s ease-out var(--d) both;
+  }
+  .plan-line {
+    animation-name: draw, plan-fill;
+  }
+  .plan-pencil {
+    animation: plan-pencil 2.6s ease-in-out 0.3s both, art-float 4s ease-in-out 3s infinite;
+    animation-composition: replace, add;
+  }
+  .paint-cursor {
+    animation: paint-cursor 6s ease-in-out infinite both;
+  }
+  .paint-ring {
+    animation: paint-ring 6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  }
+  .code-line {
+    transform-box: fill-box;
+    transform-origin: left;
+    animation: code-line 0.3s ease-out var(--d) both;
+  }
+  .online-load {
+    transform-box: fill-box;
+    transform-origin: left;
+    animation: code-line 1.1s ease-in-out 0.2s both;
+  }
+  .visitor {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: visitor 5s cubic-bezier(0.16, 1, 0.3, 1) var(--d) infinite both;
+  }
+  .cup-sway {
+    transform-origin: center;
+    animation: cup-sway 7s ease-in-out infinite;
+  }
+}
+
+@keyframes talk {
+  0% { opacity: 0; transform: scale(0.6); }
+  8%, 88% { opacity: 1; transform: scale(1); }
+  95%, 100% { opacity: 0; transform: scale(0.95); }
+}
+@keyframes talk-dot {
+  0%, 60%, 100% { transform: translateY(0); }
+  30% { transform: translateY(-6px); }
+}
+@keyframes draw {
+  from { stroke-dashoffset: 1; }
+}
+@keyframes plan-fill {
+  from { fill-opacity: 0; stroke-opacity: 0; }
+  10% { stroke-opacity: 1; }
+}
+@keyframes plan-pencil {
+  0% { transform: translate(136px, 88px); }
+  20% { transform: translate(344px, 100px); }
+  40% { transform: translate(196px, 146px); }
+  60% { transform: translate(344px, 190px); }
+  78% { transform: translate(198px, 236px); }
+  100% { transform: translate(344px, 264px); }
+}
+@keyframes paint-cursor {
+  0%, 15% { transform: translate(404px, 110px); }
+  40%, 60% { transform: translate(180px, 184px); }
+  80%, 100% { transform: translate(404px, 110px); }
+}
+@keyframes paint-ring {
+  0%, 45% { transform: translateY(0); }
+  55%, 95% { transform: translateY(32px); }
+}
+@keyframes code-line {
+  from { transform: scaleX(0); }
+}
+@keyframes visitor {
+  0% { opacity: 0; transform: scale(0.4); }
+  12%, 85% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(0.9); }
+}
+@keyframes cup-sway {
+  0%, 100% { transform: rotate(-6deg); }
+  50% { transform: rotate(6deg); }
+}

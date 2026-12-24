@@ -2,8 +2,8 @@ export const services = [
   {
     slug: 'web-development',
     icon: 'web',
-    title: 'Web Development',
-    short: 'Website dan aplikasi web yang cepat serta scalable, dari company profile hingga dashboard kompleks.',
+    title: 'Pembuatan Website',
+    short: 'Company profile, landing page, toko online, sampai dashboard internal.',
     description:
       'Kami membangun website dan aplikasi web modern yang cepat diakses, ramah SEO, dan mudah dikembangkan seiring pertumbuhan bisnis Anda. Baik company profile, toko online, maupun sistem internal kustom, semuanya dibangun dengan arsitektur bersih.',
     features: [
@@ -19,8 +19,8 @@ export const services = [
   {
     slug: 'mobile-apps',
     icon: 'mobile',
-    title: 'Mobile App Development',
-    short: 'Aplikasi iOS & Android lintas platform yang terasa native dan nyaman digunakan.',
+    title: 'Aplikasi Mobile',
+    short: 'Satu aplikasi untuk Android dan iOS, dari versi pertama sampai terbit di toko aplikasi.',
     description:
       'Dari tahap MVP hingga siap produksi, kami mengembangkan aplikasi mobile untuk iOS dan Android dengan teknologi lintas platform: satu basis kode, performa setara native, dan rilis lebih cepat.',
     features: [
@@ -37,7 +37,7 @@ export const services = [
     slug: 'ui-ux-design',
     icon: 'design',
     title: 'Desain UI/UX',
-    short: 'Antarmuka berbasis riset yang indah, intuitif, dan mendorong konversi.',
+    short: 'Alur dan tampilan yang gampang dipakai, lengkap dengan prototype yang bisa dicoba.',
     description:
       'Desain yang baik adalah denah bagi produk yang hebat. Kami memadukan riset pengguna, arsitektur informasi, dan estetika visual agar pengguna langsung paham dan betah memakai produk Anda.',
     features: [
@@ -53,8 +53,8 @@ export const services = [
   {
     slug: 'maintenance',
     icon: 'maintenance',
-    title: 'Maintenance & Support',
-    short: 'Menjaga produk Anda tetap aman, cepat, dan terbarui jauh setelah hari peluncuran.',
+    title: 'Maintenance',
+    short: 'Backup, update keamanan, dan perbaikan bug setelah website atau aplikasi Anda online.',
     description:
       'Perangkat lunak tidak pernah benar-benar selesai. Paket maintenance kami menjaga aplikasi web dan mobile Anda tetap sehat dengan monitoring proaktif, pembaruan keamanan, backup rutin, dan perbaikan berkelanjutan.',
     features: [

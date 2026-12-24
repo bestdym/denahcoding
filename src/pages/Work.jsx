@@ -13,9 +13,8 @@ export default function Work() {
   return (
     <>
       <PageHeader
-        eyebrow="Portofolio"
-        title="Produk nyata, hasil nyata."
-        text="Kumpulan website, aplikasi, dan design system yang telah kami rancang, bangun, dan rawat untuk klien."
+        title="Proyek yang pernah kami kerjakan."
+        text="Buka salah satu untuk melihat masalah awalnya, solusinya, dan hasilnya."
       >
         <div className="mt-10 flex flex-wrap gap-2">
           {filters.map((f) => (
@@ -24,8 +23,8 @@ export default function Work() {
               onClick={() => setActive(f)}
               className={`rounded-full px-5 py-2 text-sm font-semibold transition ${
                 active === f
-                  ? 'bg-slate-brand-900 text-white'
-                  : 'border border-slate-brand-900/10 bg-white text-slate-brand-700 hover:border-sage-400'
+                  ? 'bg-ink-900 text-white'
+                  : 'border border-ink-900/10 bg-white text-ink-700 hover:border-brand-400'
               }`}
             >
               {f}
@@ -35,8 +34,8 @@ export default function Work() {
       </PageHeader>
       <section className="container-page py-20">
         <div className="grid gap-12 md:grid-cols-2">
-          {list.map((p, i) => (
-            <ProjectCard key={p.slug} project={p} index={i} />
+          {list.map((p) => (
+            <ProjectCard key={p.slug} project={p} />
           ))}
         </div>
       </section>

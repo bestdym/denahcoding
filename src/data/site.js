@@ -1,6 +1,6 @@
 export const site = {
   name: 'Denah Coding',
-  tagline: 'Dari rancangan menjadi solusi.',
+  tagline: 'Website yang dirancang dulu, baru dibangun.',
   email: 'hello@denahcoding.com',
   phone: '+62 812-0000-0000',
   whatsapp: 'https://wa.me/6281200000000',
@@ -12,7 +12,10 @@ export const site = {
   ],
 }
 
+export const waLink = (text) => `${site.whatsapp}?text=${encodeURIComponent(text)}`
+
 export const navLinks = [
+  { label: 'Beranda', to: '/' },
   { label: 'Layanan', to: '/services' },
   { label: 'Portofolio', to: '/work' },
   { label: 'Tentang', to: '/about' },
@@ -29,52 +32,47 @@ export const stats = [
 export const process = [
   {
     step: '01',
-    title: 'Discover',
-    text: 'Kami mendiskusikan kebutuhan, meriset target pengguna dan kompetitor, lalu menyepakati tujuan dan scope proyek.',
-    activities: ['Diskusi kebutuhan', 'Riset target user & kompetitor', 'Penentuan tujuan & scope'],
+    title: 'Ngobrol kebutuhan',
+    text: 'Anda cerita soal usaha, target pelanggan, dan hasil yang diharapkan. Kami bantu tentukan apa saja yang perlu dibuat.',
   },
   {
     step: '02',
-    title: 'Blueprint',
-    text: 'Menyusun struktur halaman, wireframe, user flow, serta roadmap teknis lengkap dengan estimasi waktu dan biaya.',
-    activities: ['Struktur halaman & wireframe', 'User flow & roadmap teknis', 'Estimasi waktu & biaya'],
+    title: 'Gambar denahnya',
+    text: 'Kami susun struktur halaman, wireframe, dan alur pemakaian, lengkap dengan estimasi waktu dan biaya.',
   },
   {
     step: '03',
-    title: 'Design',
-    text: 'Merancang UI/UX yang rapi dan konsisten, panduan gaya warna serta font, dan prototype yang bisa direvisi.',
-    activities: ['Desain antarmuka UI/UX', 'Panduan gaya (warna & font)', 'Prototype interaktif siap revisi'],
+    title: 'Desain tampilan',
+    text: 'Warna, font, dan tata letak dirancang sampai jadi prototype yang bisa Anda klik, coba, dan revisi.',
   },
   {
     step: '04',
-    title: 'Build & Test',
-    text: 'Pengembangan frontend dan backend, integrasi sistem, pengujian di berbagai perangkat, hingga revisi akhir.',
-    activities: ['Coding frontend & backend', 'Integrasi API & sistem', 'Uji lintas perangkat & revisi'],
+    title: 'Bangun dan uji',
+    text: 'Desain yang sudah disetujui masuk ke tahap coding, lalu kami uji di berbagai ukuran layar dan perangkat.',
   },
   {
     step: '05',
-    title: 'Launch & Grow',
-    text: 'Deploy ke server dengan domain dan hosting, lalu dilanjutkan maintenance, monitoring, backup, serta optimasi.',
-    activities: ['Deploy, domain & hosting', 'Maintenance, monitoring & backup', 'Optimasi kecepatan & SEO'],
+    title: 'Online dan dirawat',
+    text: 'Kami pasang domain dan hosting sampai website bisa diakses. Setelah itu tersedia paket maintenance.',
   },
 ]
 
 export const reasons = [
   {
-    title: 'Berawal dari rencana yang jelas',
-    text: 'Setiap proyek dimulai dengan blueprint matang, sehingga scope, jadwal, dan biaya tetap terkendali.',
+    title: 'Biaya dan jadwal tidak melebar',
+    text: 'Isi pekerjaan disepakati di awal, jadi Anda tahu apa yang dibayar dan kapan selesainya.',
   },
   {
-    title: 'Desain + coding dalam satu tim',
-    text: 'Desainer dan developer bekerja berdampingan, jadi hasil akhir selalu sesuai dengan desain yang Anda setujui.',
+    title: 'Hasilnya sama dengan desainnya',
+    text: 'Desainer dan developer kami bekerja dalam satu tim, dengan rancangan yang sama di depan mata.',
   },
   {
-    title: 'Komunikasi transparan',
-    text: 'Laporan progres rutin setiap minggu dan jalur komunikasi langsung dengan tim yang mengerjakan produk Anda.',
+    title: 'Progres dilaporkan tiap minggu',
+    text: 'Anda bisa bertanya langsung ke orang yang mengerjakan, tanpa lewat banyak perantara.',
   },
   {
-    title: 'Partner jangka panjang',
-    text: 'Kami tidak menghilang setelah rilis. Layanan maintenance menjaga produk Anda tetap aman dan berkembang.',
+    title: 'Tetap dibantu setelah online',
+    text: 'Kalau ada bug, perlu update, atau mau menambah fitur, Anda tahu harus menghubungi siapa.',
   },
 ]
 

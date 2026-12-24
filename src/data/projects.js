@@ -12,7 +12,7 @@ export const projects = [
       'Kami merancang dan membangun marketplace web dengan stok real-time, pelacakan pesanan, serta dashboard penjual ringan untuk perangkat berspesifikasi rendah.',
     results: ['3× lebih banyak pesanan langsung', 'Margin petani naik 40%', '1.200+ penjual aktif'],
     tags: ['Next.js', 'Laravel', 'PostgreSQL'],
-    color: 'from-sage-400 to-sage-700',
+    color: 'bg-brand-500 text-white',
   },
   {
     slug: 'klinikku',
@@ -26,7 +26,7 @@ export const projects = [
       'Redesign UX menyeluruh ditambah aplikasi Flutter baru dengan estimasi antrean, booking online, dan konsultasi video.',
     results: ['Rating 3.6 → 4.7', 'Waktu tunggu turun 65%', '50rb+ unduhan'],
     tags: ['Flutter', 'Firebase', 'UI/UX'],
-    color: 'from-slate-brand-500 to-slate-brand-900',
+    color: 'bg-brand-100 text-brand-800',
   },
   {
     slug: 'batik-nusantara',
@@ -40,7 +40,7 @@ export const projects = [
       'Migrasi ke arsitektur headless dengan tampilan depan super cepat, disertai paket maintenance berkelanjutan.',
     results: ['Load time 2.4d → 0.9d', 'Konversi mobile +80%', 'Nol downtime dalam 12 bulan'],
     tags: ['React', 'Node.js', 'Maintenance'],
-    color: 'from-sage-600 to-slate-brand-800',
+    color: 'bg-sun text-ink-900',
   },
   {
     slug: 'sekolahpintar',
@@ -54,7 +54,7 @@ export const projects = [
       'Riset bersama guru dan siswa, arsitektur informasi baru, serta design system rapi di Figma.',
     results: ['120+ komponen siap pakai', 'Tugas selesai 35% lebih cepat', 'Waktu handoff dev terpangkas separuh'],
     tags: ['Figma', 'Design System', 'Research'],
-    color: 'from-sage-300 to-sage-600',
+    color: 'bg-ink-900 text-white',
   },
 ]
 

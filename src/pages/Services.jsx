@@ -10,27 +10,23 @@ export default function Services() {
   return (
     <>
       <PageHeader
-        align="center"
-        eyebrow="Layanan"
-        title="Semua yang Anda butuhkan untuk meluncurkan produk digital."
-        text="Satu tim untuk strategi, desain, pengembangan, dan maintenance agar tidak ada detail yang terlewat."
+        title="Website, aplikasi, desain, dan perawatannya."
+        text="Ambil satu layanan saja atau serahkan semuanya. Tim yang mengerjakan tetap sama."
       />
-      <section className="container-page py-24">
+      <section className="container-page py-16 lg:py-20">
         <div className="grid gap-6 sm:grid-cols-2">
-          {services.map((s, i) => (
-            <ServiceCard key={s.slug} service={s} index={i} />
+          {services.map((s) => (
+            <ServiceCard key={s.slug} service={s} />
           ))}
         </div>
       </section>
-      <section className="relative overflow-hidden bg-slate-brand-900 py-24">
-        <div className="grid-bg-dark absolute inset-0" />
-        <div className="absolute -right-40 -bottom-40 h-[28rem] w-[28rem] rounded-full border-[80px] border-sage-500/20" />
+      <section className="relative overflow-hidden bg-brand-900 py-20">
         <div className="container-page relative">
-          <SectionHeading light eyebrow="Proses kami" title="Dari denah menuju peluncuran dan pengembangan" />
+          <SectionHeading light title="Tahap pengerjaannya" />
           <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
             {process.map((p, i) => (
               <Reveal key={p.step} delay={i * 80} className="rounded-2xl border border-white/10 bg-white/5 p-6">
-                <span className="text-sm font-bold text-sage-300">{p.step}</span>
+                <span className="text-sm font-bold text-brand-300">{p.step}</span>
                 <h3 className="mt-3 text-xl font-bold text-white">{p.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-white/60">{p.text}</p>
               </Reveal>
