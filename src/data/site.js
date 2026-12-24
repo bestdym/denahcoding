@@ -76,21 +76,6 @@ export const reasons = [
   },
 ]
 
-export const techStack = [
-  'React',
-  'Next.js',
-  'Vue',
-  'Laravel',
-  'Node.js',
-  'Flutter',
-  'React Native',
-  'Tailwind CSS',
-  'PostgreSQL',
-  'Firebase',
-  'Figma',
-  'Docker',
-]
-
 export const testimonials = [
   {
     quote:

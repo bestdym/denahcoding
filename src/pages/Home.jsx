@@ -10,10 +10,11 @@ import ProcessSteps from '../components/ProcessSteps.jsx'
 import Reveal from '../components/Reveal.jsx'
 import SectionHeading from '../components/SectionHeading.jsx'
 import ServiceArt from '../components/ServiceArt.jsx'
+import TechMarquee from '../components/TechMarquee.jsx'
 import { posts } from '../lib/posts.js'
 import { projects } from '../data/projects.js'
 import { services } from '../data/services.js'
-import { faqs, pricing, reasons, stats, techStack, testimonials, waLink } from '../data/site.js'
+import { faqs, pricing, reasons, stats, testimonials, waLink } from '../data/site.js'
 
 function Hero() {
   return (
@@ -156,9 +157,7 @@ function Services() {
           </li>
         ))}
       </ul>
-      <p className="mt-16 border-t border-ink-900/15 pt-6 text-sm leading-relaxed text-ink-500">
-        Teknologi yang kami pakai: {techStack.join(', ')}.
-      </p>
+      <TechMarquee className="mt-20 lg:mt-24" />
     </section>
   )
 }
