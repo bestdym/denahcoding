@@ -87,10 +87,18 @@ function Pricing() {
                 <p className={`mt-2 text-sm leading-relaxed ${f ? 'text-white/75' : 'text-ink-500'}`}>
                   {pkg.description}
                 </p>
-                <p className={`mt-6 min-h-5 text-sm line-through ${f ? 'text-white/70' : 'text-ink-500'}`}>
-                  {pkg.originalPrice}
+                <p className={`mt-6 min-h-5 text-sm font-medium ${f ? 'text-white/75' : 'text-ink-500'}`}>
+                  {pkg.pricePrefix}
                 </p>
-                <p className="mt-1 text-4xl font-bold tracking-tight">{pkg.price}</p>
+                <p
+                  className={`mt-1 font-bold tracking-tight ${
+                    pkg.pricePrefix
+                      ? 'text-4xl lg:text-3xl xl:text-4xl'
+                      : 'text-3xl leading-10 lg:text-2xl lg:leading-9 xl:text-3xl xl:leading-10'
+                  }`}
+                >
+                  {pkg.price}
+                </p>
                 <p className={`mt-2 text-sm ${f ? 'text-white/75' : 'text-ink-500'}`}>{pkg.note}</p>
                 <ul className={`mt-7 flex-1 space-y-3 border-t pt-7 ${f ? 'border-white/15' : 'border-ink-900/10'}`}>
                   {pkg.features.map((feat) => (

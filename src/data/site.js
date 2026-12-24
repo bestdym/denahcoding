@@ -102,8 +102,8 @@ export const pricing = [
     name: 'Starter',
     badge: 'Hemat',
     description: 'Cocok untuk UMKM, portofolio, atau landing page promosi satu halaman.',
-    originalPrice: 'Rp 1.500.000',
-    price: 'Rp 700.000',
+    pricePrefix: 'Mulai',
+    price: 'Rp 500.000',
     note: 'Estimasi 5 sampai 7 hari kerja',
     featured: false,
     features: [
@@ -117,9 +117,9 @@ export const pricing = [
   },
   {
     name: 'Bisnis',
-    badge: 'Paling Populer',
+    badge: 'Rekomendasi',
     description: 'Pilihan terbaik untuk company profile profesional dan bisnis berkembang.',
-    originalPrice: 'Rp 3.500.000',
+    pricePrefix: 'Mulai',
     price: 'Rp 1.900.000',
     note: 'Estimasi 2 sampai 3 minggu',
     featured: true,
@@ -137,8 +137,8 @@ export const pricing = [
     name: 'Custom',
     badge: 'Fleksibel',
     description: 'Untuk toko online, sistem internal, dashboard, atau aplikasi mobile.',
-    originalPrice: null,
-    price: 'Hubungi Kami',
+    pricePrefix: null,
+    price: 'Sesuai kebutuhan',
     note: 'Estimasi menyesuaikan scope',
     featured: false,
     features: [
@@ -160,7 +160,7 @@ export const faqs = [
   },
   {
     q: 'Berapa biayanya?',
-    a: 'Setiap proyek memiliki kebutuhan yang berbeda. Setelah konsultasi gratis, kami kirimkan proposal harga transparan per fitur agar Anda tahu persis apa yang Anda bayar.',
+    a: 'Landing page mulai Rp 500.000 dan website bisnis mulai Rp 1.900.000. Toko online, sistem internal, dan aplikasi dihitung sesuai kebutuhan. Setelah konsultasi gratis, kami kirimkan rincian harga per fitur sebelum pengerjaan dimulai.',
   },
   {
     q: 'Apakah bisa melanjutkan atau memperbaiki kode yang sudah ada?',
