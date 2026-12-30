@@ -20,7 +20,7 @@ function Hero() {
   return (
     <section className="relative pt-32 pb-20 lg:pt-40">
       {/* Latar hijau berhenti di tengah slider, jadi slidernya menumpang di dua warna */}
-      <div className="absolute inset-x-0 top-0 bottom-[280px] overflow-hidden bg-brand-800 sm:bottom-[340px]">
+      <div className="absolute inset-x-0 top-0 bottom-[280px] overflow-hidden bg-brand-800 lg:bottom-[400px]">
         <FloorPlan className="absolute inset-0 h-full w-full" />
       </div>
       <div className="container-page relative">
