@@ -17,7 +17,7 @@ export default function ProjectDetail() {
     ['Klien', project.client],
     ['Kategori', project.category],
     ['Tahun', project.year],
-  ]
+  ].filter(([, v]) => v)
 
   return (
     <>
@@ -56,9 +56,9 @@ export default function ProjectDetail() {
           <p className="mt-4 leading-relaxed text-ink-500">{project.solution}</p>
         </Reveal>
         <Reveal delay={200} className="rounded-2xl bg-brand-500 p-8 text-white">
-          <h2 className="text-2xl font-bold text-white">Hasil</h2>
+          <h2 className="text-2xl font-bold text-white">Fitur utama</h2>
           <ul className="mt-4 space-y-3">
-            {project.results.map((r) => (
+            {project.features.map((r) => (
               <li key={r} className="flex items-center gap-3 font-semibold">
                 <Icon name="check" className="h-5 w-5 shrink-0" /> {r}
               </li>
