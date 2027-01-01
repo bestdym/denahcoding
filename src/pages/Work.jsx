@@ -14,7 +14,7 @@ export default function Work() {
     <>
       <PageHeader
         title="Proyek yang pernah kami kerjakan."
-        text="Buka salah satu untuk melihat masalah awalnya, solusinya, dan hasilnya."
+        text="Buka salah satu untuk melihat masalah awalnya, solusinya, dan fiturnya."
       >
         <div className="mt-10 flex flex-wrap gap-2">
           {filters.map((f) => (

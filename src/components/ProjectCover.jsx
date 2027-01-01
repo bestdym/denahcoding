@@ -1,4 +1,4 @@
-// Isi `image` pada data proyek (mis. '/projects/klinikku.webp') untuk menampilkan screenshot asli.
+// Isi `image` pada data proyek (mis. '/projects/napnap.webp') untuk menampilkan screenshot asli.
 export default function ProjectCover({ project, className = '' }) {
   if (project.image)
     return (
@@ -6,7 +6,7 @@ export default function ProjectCover({ project, className = '' }) {
         src={project.image}
         alt={`Tampilan ${project.title}`}
         loading="lazy"
-        className={`w-full rounded-2xl object-cover object-top ${className}`}
+        className={`w-full rounded-2xl border border-ink-900/10 object-cover object-top ${className}`}
       />
     )
   return (
