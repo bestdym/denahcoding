@@ -8,7 +8,7 @@ export default function CTASection({
 }) {
   return (
     <section className="container-page py-20">
-      <Reveal className="grid items-end gap-8 rounded-2xl bg-brand-500 p-8 sm:p-12 lg:grid-cols-[1fr_auto]">
+      <Reveal className="grid items-end gap-8 rounded-2xl bg-brand-800 p-8 sm:p-12 lg:grid-cols-[1fr_auto]">
         <div className="max-w-2xl">
           <h2 className="text-3xl leading-tight font-bold text-balance text-white sm:text-4xl">{title}</h2>
           <p className="mt-4 text-lg text-white/90">{text}</p>
